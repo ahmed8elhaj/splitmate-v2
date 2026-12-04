@@ -22,7 +22,7 @@ export function renderRecentExpenses() {
             Entertainment: 'spark',
             Utilities: 'bolt',
           }[e.category] || 'expenses';
-        return `<article class="flex items-center gap-2.5 border-b border-slate-200 py-2.5 last:border-0 dark:border-slate-800"><span class="rounded-full bg-violet-100 p-2 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">${icon(symbol)}</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold">${escapeHTML(e.title)}</p><p class="truncate text-xs text-slate-500 dark:text-slate-400">${escapeHTML(g.name)} · ${escapeHTML(memberName(e.paidBy))}</p></div><strong class="shrink-0 text-sm tabular-nums">${formatMoney(e.cents, g.currency)}</strong></article>`;
+        return `<article class="flex items-center gap-2.5 border-b border-slate-200 py-1.5 last:border-0 dark:border-slate-800"><span class="rounded-full bg-violet-100 p-2 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">${icon(symbol)}</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-semibold">${escapeHTML(e.title)}</p><p class="truncate text-xs text-slate-500 dark:text-slate-400">${escapeHTML(g.name)} · ${escapeHTML(memberName(e.paidBy))}</p></div><strong class="shrink-0 text-sm tabular-nums">${formatMoney(e.cents, g.currency)}</strong></article>`;
       })
       .join('') || empty('No expenses found', 'Add your first shared expense.')
   }</section>`;

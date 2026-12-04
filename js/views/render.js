@@ -13,6 +13,7 @@ import { renderBalances } from './balances.js';
 export function render() {
   destroyCharts();
   const page = location.hash.slice(1) || 'dashboard';
+  app.classList.toggle('compact-dashboard', page === 'dashboard');
   let markup;
   const group = state.groups.find((g) => g.id === selected);
   if (page === 'groups') markup = group ? renderGroupDetail(group) : renderGroups();

@@ -38,3 +38,12 @@
     }
   }
 }
+
+@layer components {
+  @screen lg {
+    .compact-dashboard section.rounded-2xl,
+    .compact-dashboard article.rounded-2xl {
+      @apply p-3;
+    }
+  }
+}
