@@ -66,7 +66,7 @@ export async function handleSubmit(event) {
         const file = form.get('backup');
         if (!file || file.size > 5000000) throw new Error('Choose a JSON backup up to 5 MB.');
         const imported = parseBackup(await file.text());
-        if (!(await confirmAction('Replace current financial records? Export a backup first.')))) return;
+        if (!(await confirmAction('Replace current financial records? Export a backup first.'))) return;
         setState(imported); setSelected(''); break;
       }
       case 'new-group':
@@ -114,7 +114,7 @@ export async function handleClick(event) {
       case 'attach-receipt': openReceiptEditor(id); return;
       case 'show-help': openHelp(); return;
       case 'remove-schedule':
-        if (!(await confirmAction('Remove this schedule?')))) return;
+        if (!(await confirmAction('Remove this schedule?'))) return;
         removeRecurring(state,id); break;
       case 'generate-due': {
         const result = generateDueExpenses(state,new Date().toISOString().slice(0,10));
@@ -123,7 +123,7 @@ export async function handleClick(event) {
         toast(result.generated+' expenses generated; '+result.skipped.length+' invalid schedules.'); return;
       }
       case 'load-demo':
-        if (!(await confirmAction('Replace the workspace with fictional demo data? Export your records first.')))) return;
+        if (!(await confirmAction('Replace the workspace with fictional demo data? Export your records first.'))) return;
         setState(createDemoState()); setSelected(''); break;
       case 'undo':
       case 'redo': {
@@ -142,7 +142,7 @@ export async function handleClick(event) {
         downloadBlob(receipt.blob,receipt.name); return;
       }
       case 'remove-receipt':
-        if (!(await confirmAction('Permanently remove this receipt file?')))) return;
+        if (!(await confirmAction('Permanently remove this receipt file?'))) return;
         await deleteReceipt(id); toast('Receipt removed.'); return;
       case 'export-report':
         exportReport(state, id);

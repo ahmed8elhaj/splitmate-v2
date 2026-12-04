@@ -25,9 +25,11 @@ export function parseBackup(text) {
   const recurring = s.recurring || [];
   if (!Array.isArray(recurring) || recurring.length > 1000) throw new Error('Invalid schedules.');
   for (const r of recurring) {
-    if (!r || typeof r.id !== 'string' || !groups.has(r.groupId) || !r.template || members.get(r.template.paidBy)?.groupId!==r.groupId || !Array.isArray(r.template.participants) || r.template.participants.some(id=>members.get(id)?.groupId!==r.groupId) || !Number.isInteger(r.anchorDay) || r.anchorDay<1 || r.anchorDay>31) throw new Error('Invalid schedule.');
+    if (!r || typeof r.id !== 'string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(r.id) || !groups.has(r.groupId) || !r.template || members.get(r.template.paidBy)?.groupId!==r.groupId || !Array.isArray(r.template.participants) || r.template.participants.some(id=>members.get(id)?.groupId!==r.groupId) || !Number.isInteger(r.anchorDay) || r.anchorDay<1 || r.anchorDay>31) throw new Error('Invalid schedule.');
     nextOccurrence(r.nextDate,r.frequency,r.anchorDay);
     calculateShares(Math.round(Number(r.template.amount)*100),r.template.participants,r.template.splitType||'equal',r.template.splitValues||{});
   }
-  return {groups:s.groups,members:s.members,expenses:s.expenses,payments:s.payments,recurring,activity:[]};
+  if (new Set(recurring.map(r=>r.id)).size !== recurring.length) throw new Error('Duplicate schedules.');
+  const activity = Array.isArray(s.activity) ? s.activity.filter(a=>a && typeof a.id==='string' && typeof a.action==='string' && typeof a.date==='string').slice(-100) : [];
+  return {groups:s.groups,members:s.members,expenses:s.expenses,payments:s.payments,recurring,activity};
 }
