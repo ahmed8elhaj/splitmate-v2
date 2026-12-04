@@ -1,3 +1,4 @@
+import { budgetMeter } from './budget-meter.js';
 import { t } from '../utils/i18n.js';
 import * as M from '../model.js';
 import { state } from '../state/session.js';
@@ -19,6 +20,6 @@ export function groupCard(g) {
           `<span aria-hidden="true" class="grid h-7 w-7 place-items-center rounded-full border-2 border-white bg-slate-100 text-[10px] font-bold text-slate-700 dark:border-slate-900 dark:bg-slate-800 dark:text-slate-200">${escapeHTML(m.name.slice(0, 1).toUpperCase())}</span>`,
       )
       .join('')}</div></div>
-    ${b.budget ? `<div class="mb-4"><div class="mb-1.5 flex justify-between gap-2 text-xs text-slate-600 dark:text-slate-300"><span>${t('Budget')}</span><span class="font-semibold">${Math.round(b.ratio * 100)}%</span></div><progress aria-label="Budget usage" max="1" value="${Math.min(b.ratio, 1)}" class="h-2 w-full ${b.status === 'exceeded' ? 'accent-rose-600' : b.status === 'warning' ? 'accent-amber-600' : 'accent-teal-700'}"></progress></div>` : '<div class="mb-4 text-xs text-slate-500 dark:text-slate-400">No budget set.</div>'}
+    ${b.budget ? `<div class="mb-4"><div class="mb-1.5 flex justify-between gap-2 text-xs text-slate-600 dark:text-slate-300"><span>${t('Budget')}</span><span class="font-semibold ${b.status==='exceeded'?'text-rose-700 dark:text-rose-300':b.status==='warning'?'text-amber-700 dark:text-amber-300':'text-teal-700 dark:text-teal-300'}">${Math.round(b.ratio * 100)}%</span></div>${budgetMeter(b.ratio,b.status)}</div>` : '<div class="mb-4 text-xs text-slate-500 dark:text-slate-400">No budget set.</div>'}
     <div class="mt-auto flex items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800"><span class="flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">${icon('groups', 'h-4 w-4')}${members.length}</span>${button('Open group', 'open-group', g.id)}</div></article>`;
 }
