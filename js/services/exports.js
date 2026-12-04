@@ -20,3 +20,23 @@ export function buildCsv(state) {
 export function buildJson(state) {
   return JSON.stringify({ schemaVersion: 1, exportedAt: new Date().toISOString(), data: state }, null, 2);
 }
+
+export function buildPdf(state) {
+  const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
+  pdf.setFontSize(20);
+  pdf.text('SplitMate | Expense report', 15, 20);
+  pdf.setFontSize(10);
+  pdf.text(new Date().toISOString().slice(0, 10), 15, 28);
+  let y = 40;
+  for (const row of expenseRows(state)) {
+    const lines = pdf.splitTextToSize(row.join(' | '), 180);
+    for (const line of lines) {
+      if (y > 280) { pdf.addPage(); y = 20; }
+      pdf.text(line, 15, y);
+      y += 5;
+    }
+    y += 4;
+  }
+  if (!state.expenses.length) pdf.text('No expenses recorded.', 15, y);
+  return pdf.output('blob');
+}
