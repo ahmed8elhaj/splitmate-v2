@@ -1,3 +1,4 @@
+import { renderAnalytics } from './analytics.js';
 import * as M from '../model.js';
 import { state } from '../state/session.js';
 import { panel } from '../config/constants.js';
@@ -35,6 +36,6 @@ export function renderDashboard() {
             `<strong class="text-2xl">${M.formatMoney(cents, currency)}</strong>`,
         )
         .join('') || 'No spending yet'
-    }</div></section><h2 class="mb-4 text-xl font-bold">Recent groups</h2><section class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">${M.filterGroups(state.groups).slice(0, 3).map(groupCard).join('') || empty('No groups yet', 'Create your first group to get started.')}</section>`
+    }</div></section>${renderAnalytics()}<h2 class="mb-4 text-xl font-bold">Recent groups</h2><section class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">${M.filterGroups(state.groups).slice(0, 3).map(groupCard).join('') || empty('No groups yet', 'Create your first group to get started.')}</section>`
   );
 }

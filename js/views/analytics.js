@@ -22,3 +22,20 @@ export function destroyCharts() {
   for (const chart of instances) chart.destroy();
   instances.length = 0;
 }
+
+export function mountCharts() {
+  const summaries = summarizeSpending(state);
+  for (const canvas of document.querySelectorAll('canvas[data-chart]')) {
+    const data = summaries.find(item => item.currency === canvas.dataset.currency);
+    if (!data) continue;
+    const series = data[canvas.dataset.chart];
+    const isCategory = canvas.dataset.chart === 'categories';
+    const dark = document.documentElement.classList.contains('dark');
+    const color = dark ? '#cbd5e1' : '#475569';
+    instances.push(new Chart(canvas, {
+      type: isCategory ? 'doughnut' : 'bar',
+      data: { labels: series.map(row => row[0]), datasets: [{ label: data.currency, data: series.map(row => row[1] / 100), backgroundColor: isCategory ? series.map((_, i) => colors[i % colors.length]) : '#0d9488' }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, color, plugins: { legend: { display: isCategory, labels: { color } } }, ...(isCategory ? {} : { scales: { x: { ticks: { color } }, y: { beginAtZero: true, ticks: { color } } } }) },
+    }));
+  }
+}

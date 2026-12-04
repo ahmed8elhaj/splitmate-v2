@@ -1,3 +1,4 @@
+import { destroyCharts, mountCharts } from './analytics.js';
 import { state, selected, storageError } from '../state/session.js';
 import { app } from '../ui/dom.js';
 import { heading, empty, escapeHTML } from '../ui/components.js';
@@ -8,6 +9,7 @@ import { renderExpenses } from './expenses.js';
 import { renderBalances } from './balances.js';
 
 export function render() {
+  destroyCharts();
   const page = location.hash.slice(1) || 'dashboard';
   let markup;
   const group = state.groups.find((g) => g.id === selected);
@@ -23,6 +25,7 @@ export function render() {
     (storageError
       ? `<p role="alert" class="mb-4 rounded-lg bg-rose-100 p-4 text-rose-900">${escapeHTML(storageError)}</p>`
       : '') + markup;
+  if (page === 'dashboard') mountCharts();
   document.querySelectorAll('#nav a').forEach((a) => {
     const active = a.hash === '#' + page;
     a.classList.toggle('bg-slate-800', active);
