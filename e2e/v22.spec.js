@@ -10,7 +10,12 @@ test('demo, budget, history, preferences and real dashboard screenshots', async 
   await expect(page.getByText('Weekend Marrakech', { exact: true })).toBeVisible();
   await expect(page.getByText('Changes saved.', { exact: true })).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await expect(page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Lisbon City Break', exact: true }) }).getByRole('progressbar')).toHaveAttribute('aria-valuetext', '103% of budget used');
+  await expect(
+    page
+      .getByRole('article')
+      .filter({ has: page.getByRole('heading', { name: 'Lisbon City Break', exact: true }) })
+      .getByRole('progressbar'),
+  ).toHaveAttribute('aria-valuetext', '103% of budget used');
   await mkdir('docs/screenshots', { recursive: true });
   await page.screenshot({
     path: 'docs/screenshots/dashboard-' + info.project.name + '.png',
