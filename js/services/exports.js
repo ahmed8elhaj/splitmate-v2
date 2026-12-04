@@ -8,7 +8,7 @@ export function expenseRows(state) {
 
 export function escapeCsvCell(value) {
   let text = String(value ?? '');
-  if (/^[\s\u0000-\u001f]*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text)) text = "'" + text;
+  if (/^[=+\-@]/.test(text.trimStart()) || /^[\t\r\n]/.test(text)) text = "'" + text;
   return '"' + text.replaceAll('"', '""') + '"';
 }
 

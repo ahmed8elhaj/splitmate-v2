@@ -4,7 +4,7 @@ export let state;
 export let storageError = '';
 try {
   state = loadState(localStorage);
-} catch (error) {
+} catch (_error) {
   state = createState();
   storageError =
     'Saved data could not be loaded. No changes will be written until storage is restored.';

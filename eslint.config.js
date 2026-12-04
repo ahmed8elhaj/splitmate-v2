@@ -7,6 +7,6 @@ export default [
   {
     files: ['**/*.js'],
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
-    rules: { 'no-unused-vars': ['error', { argsIgnorePattern: '^_' }] },
+    rules: { 'no-unused-vars': ['error', { argsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' }] },
   },
 ];
