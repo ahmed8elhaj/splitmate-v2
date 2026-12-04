@@ -18,3 +18,11 @@ export function undoChange(current) {
   next.activity = [...(current.activity || []), {id:newId(),action:'Undo',date:new Date().toISOString()}].slice(-100);
   return next;
 }
+
+export function redoChange(current) {
+  if (!redoStack.length) throw new Error('Nothing to redo.');
+  const next = redoStack.pop();
+  undoStack.push(structuredClone(current));
+  next.activity = [...(current.activity || []), {id:newId(),action:'Redo',date:new Date().toISOString()}].slice(-100);
+  return next;
+}
