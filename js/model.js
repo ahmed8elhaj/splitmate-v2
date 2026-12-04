@@ -11,3 +11,4 @@ export function updateGroup(state,id,data) { const group = requireActiveGroup(st
 export function deleteGroup(state,id) { getGroup(state,id); state.groups=state.groups.filter(g=>g.id!==id); for (const key of ['members','expenses','payments']) state[key]=state[key].filter(x=>x.groupId!==id); }
 export function toggleGroup(state,id) { const group=getGroup(state,id); group.closed=!group.closed; }
 export function getMembers(state,id) { return state.members.filter(m=>m.groupId===id); }
+export function addMember(state,groupId,name) { requireActiveGroup(state,groupId); name=String(name??'').trim(); if(!name || getMembers(state,groupId).some(m=>m.name.toLowerCase()===name.toLowerCase())) throw new Error('Enter a unique member name.'); const member={id:newId(),groupId,name}; state.members.push(member); return member; }
