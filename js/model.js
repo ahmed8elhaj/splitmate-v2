@@ -6,3 +6,4 @@ export function toCents(value) { const str = String(value).trim(); if (!/^\d+(\.
 export function formatMoney(cents, currency) { return new Intl.NumberFormat('en', {style:'currency',currency}).format(cents/100); }
 export function getGroup(state, id) { const group = state.groups.find(g => g.id === id); if (!group) throw new Error('Group not found.'); return group; }
 export function requireActiveGroup(state,id) { const group = getGroup(state,id); if (group.closed) throw new Error('Reopen this group before editing.'); return group; }
+export function createGroup(state, data) { const name = String(data.name ?? '').trim(); if (!name || !data.date || !['MAD','EUR','USD','GBP'].includes(data.currency)) throw new Error('Name, date and currency are required.'); const group = {id:newId(),name,description:String(data.description ?? '').trim(),currency:data.currency,date:data.date,closed:false}; state.groups.push(group); return group; }
