@@ -28,6 +28,7 @@ jobs:
           node-version: '22'
       - run: npm install --ignore-scripts
       - run: npm run format
+      - run: npm run format
       - name: Commit formatted source and dependency lock
         run: |
           git config user.name "github-actions[bot]"
