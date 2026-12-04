@@ -1,3 +1,4 @@
+import { renderBudget, renderSchedules } from './group-tools.js';
 import * as M from '../model.js';
 import { state } from '../state/session.js';
 import { panel } from '../config/constants.js';
@@ -19,5 +20,5 @@ export function renderGroupDetail(g) {
     )
     .join(
       '',
-    )}</div><div class="grid gap-5 xl:grid-cols-[2fr_1fr]">${renderExpenses(g)}${renderMembers(g)}<div class="xl:col-span-2">${renderBalances(g)}</div></div>`;
+    )}</div>${renderBudget(g)}${renderSchedules(g)}<div class="grid gap-5 xl:grid-cols-[2fr_1fr]">${renderExpenses(g)}${renderMembers(g)}<div class="xl:col-span-2">${renderBalances(g)}</div></div>`;
 }
