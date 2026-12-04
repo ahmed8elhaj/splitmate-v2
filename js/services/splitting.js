@@ -1,3 +1,10 @@
+/** Allocate integer cents using an exact split.
+ * @param {number} total
+ * @param {string[]} participants
+ * @param {'equal'|'percentage'|'custom'} [type]
+ * @param {Record<string,string|number>} [values]
+ * @returns {{id:string,cents:number}[]}
+ */
 export function calculateShares(total, participants, type = 'equal', values = {}) {
   if (
     !Number.isSafeInteger(total) ||
