@@ -24,11 +24,15 @@ export function render() {
       `<div class="grid gap-5 lg:grid-cols-2">${state.groups.map(renderBalances).join('') || empty('No groups', 'Create a group to track balances.')}</div>`;
   else if (page === 'settings') markup = renderSettings();
   else markup = renderDashboard();
-  const demoBanner = state.isDemo ? `<p class="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900" role="note">${t('Demo workspace — fictional data')}</p>` : '';
-  app.innerHTML = demoBanner +
+  const demoBanner = state.isDemo
+    ? `<p class="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900" role="note">${t('Demo workspace — fictional data')}</p>`
+    : '';
+  app.innerHTML =
+    demoBanner +
     (storageError
       ? `<p role="alert" class="mb-4 rounded-lg bg-rose-100 p-4 text-rose-900">${escapeHTML(storageError)}</p>`
-      : '') + markup;
+      : '') +
+    markup;
   applyLocale();
   if (page === 'dashboard') mountCharts();
   document.querySelectorAll('#nav a').forEach((a) => {

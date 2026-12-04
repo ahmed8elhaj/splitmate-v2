@@ -19,27 +19,41 @@ export function demoDate(today, daysAgo) {
 /** Populate one example group using the same domain functions as the application. */
 export function populateDemoGroup(state, fixture, today) {
   const group = createGroup(state, {
-    name: fixture.name, description: fixture.description, currency: fixture.currency,
+    name: fixture.name,
+    description: fixture.description,
+    currency: fixture.currency,
     date: demoDate(today, fixture.daysAgo),
   });
-  const members = fixture.names.map(name => addMember(state, group.id, name));
+  const members = fixture.names.map((name) => addMember(state, group.id, name));
   setBudget(state, group.id, fixture.budget);
   const expenses = fixture.expenses.map(([title, amount, category, payer, days], index) => {
-    const participants = members.map(m => m.id);
-    const data = { title, amount, category, paidBy: members[payer].id, participants, date: demoDate(today, days) };
+    const participants = members.map((m) => m.id);
+    const data = {
+      title,
+      amount,
+      category,
+      paidBy: members[payer].id,
+      participants,
+      date: demoDate(today, days),
+    };
     if (index === 2 && members.length === 4) {
       data.splitType = 'percentage';
-      data.splitValues = Object.fromEntries(participants.map((id, i) => [id, ['40', '30', '20', '10'][i]]));
+      data.splitValues = Object.fromEntries(
+        participants.map((id, i) => [id, ['40', '30', '20', '10'][i]]),
+      );
     }
     if (index === 3 && members.length === 3) {
       data.splitType = 'custom';
       const cents = Math.round(Number(amount) * 100);
       const share = Math.floor(cents / 3);
-      data.splitValues = Object.fromEntries(participants.map((id, i) => [id, ((share + (i === 0 ? cents % 3 : 0)) / 100).toFixed(2)]));
+      data.splitValues = Object.fromEntries(
+        participants.map((id, i) => [id, ((share + (i === 0 ? cents % 3 : 0)) / 100).toFixed(2)]),
+      );
     }
     return addExpense(state, group.id, data);
   });
-  for (const index of fixture.recurring || []) createRecurring(state, expenses[index].id, 'monthly');
+  for (const index of fixture.recurring || [])
+    createRecurring(state, expenses[index].id, 'monthly');
   if (fixture.payment || fixture.settle) {
     for (const payment of suggestPayments(state, group.id)) {
       const amount = fixture.settle ? payment.cents : Math.max(1, Math.floor(payment.cents / 2));

@@ -1,14 +1,23 @@
 import { preferences } from '../state/preferences.js';
 
 const strings = {
-  'Demo workspace — fictional data': ['Espace démo — données fictives', 'مساحة تجريبية — بيانات وهمية'],
-  'Manage your workspace and local data.': ['Gérez votre espace et vos données locales.', 'أدر مساحة العمل والبيانات المحلية.'],
+  'Demo workspace — fictional data': [
+    'Espace démo — données fictives',
+    'مساحة تجريبية — بيانات وهمية',
+  ],
+  'Manage your workspace and local data.': [
+    'Gérez votre espace et vos données locales.',
+    'أدر مساحة العمل والبيانات المحلية.',
+  ],
   'Active groups': ['Groupes actifs', 'المجموعات النشطة'],
   'Total spending by currency': ['Dépenses par devise', 'إجمالي المصاريف حسب العملة'],
   'Recent groups': ['Groupes récents', 'المجموعات الأخيرة'],
   'No spending yet': ['Aucune dépense', 'لا توجد مصاريف بعد'],
   'No groups yet': ['Aucun groupe', 'لا توجد مجموعات بعد'],
-  'Create your first group to get started.': ['Créez votre premier groupe.', 'أنشئ مجموعتك الأولى للبدء.'],
+  'Create your first group to get started.': [
+    'Créez votre premier groupe.',
+    'أنشئ مجموعتك الأولى للبدء.',
+  ],
   'Total spent': ['Total dépensé', 'إجمالي المصاريف'],
   Active: ['Actif', 'نشطة'],
   Closed: ['Clôturé', 'مغلقة'],
@@ -36,7 +45,10 @@ const strings = {
   'Receipt removed.': ['Justificatif supprimé.', 'تم حذف الفاتورة.'],
   'History updated.': ['Historique mis à jour.', 'تم تحديث السجل.'],
   Online: ['En ligne', 'متصل'],
-  'Offline — local changes are saved': ['Hors ligne — modifications enregistrées localement', 'غير متصل — يتم حفظ التغييرات محلياً'],
+  'Offline — local changes are saved': [
+    'Hors ligne — modifications enregistrées localement',
+    'غير متصل — يتم حفظ التغييرات محلياً',
+  ],
   'No activity yet.': ['Aucune activité.', 'لا توجد عمليات بعد.'],
   Food: ['Alimentation', 'طعام'],
   Transport: ['Transport', 'نقل'],

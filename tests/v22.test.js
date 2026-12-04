@@ -79,7 +79,6 @@ test('preferences persist and locale translates', () => {
   savePreferences(storage, { language: 'en', defaultCurrency: 'MAD', showAnalytics: true });
 });
 
-
 test('rich demo has diverse groups, expenses, schedules and settled history', () => {
   const s = createDemoState();
   assert.equal(s.groups.length, 5);
@@ -87,9 +86,9 @@ test('rich demo has diverse groups, expenses, schedules and settled history', ()
   assert.equal(s.expenses.length, 25);
   assert.equal(s.recurring.length, 2);
   assert.ok(s.payments.length >= 3);
-  assert.ok(s.groups.some(g => g.closed));
-  assert.ok(s.expenses.some(e => e.splitType === 'percentage'));
-  assert.ok(s.expenses.some(e => e.splitType === 'custom'));
+  assert.ok(s.groups.some((g) => g.closed));
+  assert.ok(s.expenses.some((e) => e.splitType === 'percentage'));
+  assert.ok(s.expenses.some((e) => e.splitType === 'custom'));
   assert.ok(s.isDemo);
-  assert.equal(parseBackup(JSON.stringify({schemaVersion:1,data:s})).expenses.length,25);
+  assert.equal(parseBackup(JSON.stringify({ schemaVersion: 1, data: s })).expenses.length, 25);
 });
