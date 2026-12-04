@@ -9,3 +9,15 @@ export function openReceiptDatabase() {
     request.onerror = ()=>reject(request.error);
   });
 }
+
+export async function saveReceipt(id, file) {
+  if (!file || !['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type) || file.size > 5*1024*1024 || !file.size) throw new Error('Choose a JPEG, PNG, WebP or PDF up to 5 MB.');
+  const db = await openReceiptDatabase();
+  try {
+    await new Promise((resolve,reject)=>{
+      const tx = db.transaction('receipts','readwrite');
+      tx.objectStore('receipts').put({blob:file,name:file.name,type:file.type},id);
+      tx.oncomplete = resolve; tx.onerror = ()=>reject(tx.error); tx.onabort = ()=>reject(tx.error);
+    });
+  } finally { db.close(); }
+}
