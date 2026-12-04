@@ -4,6 +4,14 @@ import { handleFilter, handleNavigation } from './events/navigation.js';
 import { closeEditor } from './ui/dialogs.js';
 import { render } from './views/render.js';
 
-function initialize(){app.addEventListener('click',handleClick);app.addEventListener('input',handleFilter);app.addEventListener('change',handleFilter);editor.addEventListener('submit',handleSubmit);document.querySelector('#cancel').addEventListener('click',closeEditor);window.addEventListener('hashchange',handleNavigation);render();}
+function initialize() {
+  app.addEventListener('click', handleClick);
+  app.addEventListener('input', handleFilter);
+  app.addEventListener('change', handleFilter);
+  editor.addEventListener('submit', handleSubmit);
+  document.querySelector('#cancel').addEventListener('click', closeEditor);
+  window.addEventListener('hashchange', handleNavigation);
+  render();
+}
 
 initialize();

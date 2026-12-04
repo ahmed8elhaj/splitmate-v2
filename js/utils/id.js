@@ -1,2 +1,3 @@
-
-export function newId() { return globalThis.crypto.randomUUID(); }
+export function newId() {
+  return globalThis.crypto.randomUUID();
+}

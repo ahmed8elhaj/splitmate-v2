@@ -7,4 +7,26 @@ import { renderGroupDetail } from './group-detail.js';
 import { renderExpenses } from './expenses.js';
 import { renderBalances } from './balances.js';
 
-export function render(){const page=location.hash.slice(1)||'dashboard';let markup;const group=state.groups.find(g=>g.id===selected);if(page==='groups')markup=group?renderGroupDetail(group):renderGroups();else if(page==='expenses')markup=heading('Expenses','Search and review every shared purchase.')+renderExpenses();else if(page==='balances')markup=heading('Balances','Review debts independently for each currency and group.')+`<div class="grid gap-5 lg:grid-cols-2">${state.groups.map(renderBalances).join('')||empty('No groups','Create a group to track balances.')}</div>`;else markup=renderDashboard();app.innerHTML=(storageError?`<p role="alert" class="mb-4 rounded-lg bg-rose-100 p-4 text-rose-900">${escapeHTML(storageError)}</p>`:'')+markup;document.querySelectorAll('#nav a').forEach(a=>{const active=a.hash==='#'+page;a.classList.toggle('bg-slate-800',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+export function render() {
+  const page = location.hash.slice(1) || 'dashboard';
+  let markup;
+  const group = state.groups.find((g) => g.id === selected);
+  if (page === 'groups') markup = group ? renderGroupDetail(group) : renderGroups();
+  else if (page === 'expenses')
+    markup = heading('Expenses', 'Search and review every shared purchase.') + renderExpenses();
+  else if (page === 'balances')
+    markup =
+      heading('Balances', 'Review debts independently for each currency and group.') +
+      `<div class="grid gap-5 lg:grid-cols-2">${state.groups.map(renderBalances).join('') || empty('No groups', 'Create a group to track balances.')}</div>`;
+  else markup = renderDashboard();
+  app.innerHTML =
+    (storageError
+      ? `<p role="alert" class="mb-4 rounded-lg bg-rose-100 p-4 text-rose-900">${escapeHTML(storageError)}</p>`
+      : '') + markup;
+  document.querySelectorAll('#nav a').forEach((a) => {
+    const active = a.hash === '#' + page;
+    a.classList.toggle('bg-slate-800', active);
+    if (active) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+}
