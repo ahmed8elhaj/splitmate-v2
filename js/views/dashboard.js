@@ -37,6 +37,6 @@ export function renderDashboard() {
             `<strong class="text-2xl">${M.formatMoney(cents, currency)}</strong>`,
         )
         .join('') || 'No spending yet'
-    }</div></section>${preferences.showAnalytics ? renderAnalytics() : ''}<h2 class="mb-4 text-xl font-bold">Recent groups</h2><section class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">${M.filterGroups(state.groups).slice(0, 3).map(groupCard).join('') || empty('No groups yet', 'Create your first group to get started.') + `<div class="flex flex-wrap items-start gap-2">${button('Help','show-help')}${button('Load demo','load-demo')}</div>`}</section>`
+    }</div></section>${preferences.showAnalytics ? renderAnalytics() : ''}<h2 class="mb-4 text-xl font-bold">Recent groups</h2><section class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">${M.filterGroups(state.groups).slice(0, 3).map(groupCard).join('') || empty('No groups yet', 'Create your first group to get started.') + `<div class="flex flex-wrap items-start gap-2">${button('Help', 'show-help')}${button('Load demo', 'load-demo')}</div>`}</section>`
   );
 }

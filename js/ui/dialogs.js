@@ -24,7 +24,9 @@ export function openGroupEditor(id = '') {
       selectField(
         'Currency',
         'currency',
-        ['MAD', 'EUR', 'USD', 'GBP'].map((c) => option(c, c, g.currency || preferences.defaultCurrency)).join(''),
+        ['MAD', 'EUR', 'USD', 'GBP']
+          .map((c) => option(c, c, g.currency || preferences.defaultCurrency))
+          .join(''),
       ) +
       field('Date', 'date', g.date || new Date().toISOString().slice(0, 10), 'date', 'required'),
     id ? 'edit-group' : 'new-group',

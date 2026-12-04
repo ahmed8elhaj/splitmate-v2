@@ -7,7 +7,14 @@ export function handlePreferences(event) {
   event.preventDefault();
   try {
     const data = new FormData(event.target);
-    savePreferences(localStorage,{language:data.get('language'),defaultCurrency:data.get('defaultCurrency'),showAnalytics:data.has('showAnalytics')});
-    render(); toast('Preferences saved.');
-  } catch (error) { toast(error.message,'error'); }
+    savePreferences(localStorage, {
+      language: data.get('language'),
+      defaultCurrency: data.get('defaultCurrency'),
+      showAnalytics: data.has('showAnalytics'),
+    });
+    render();
+    toast('Preferences saved.');
+  } catch (error) {
+    toast(error.message, 'error');
+  }
 }

@@ -3,10 +3,14 @@ export function toast(message, kind = 'success') {
   const region = document.querySelector('#toast-region');
   if (!region) return;
   const item = document.createElement('p');
-  item.className = 'rounded-xl border px-4 py-3 shadow-lg text-sm ' + (kind === 'error' ? 'border-rose-300 bg-rose-50 text-rose-900' : 'border-teal-300 bg-teal-50 text-teal-900');
+  item.className =
+    'rounded-xl border px-4 py-3 shadow-lg text-sm ' +
+    (kind === 'error'
+      ? 'border-rose-300 bg-rose-50 text-rose-900'
+      : 'border-teal-300 bg-teal-50 text-teal-900');
   item.textContent = message;
   region.append(item);
-  setTimeout(()=>item.remove(),4500);
+  setTimeout(() => item.remove(), 4500);
 }
 
 /** Resolve an explicit confirmation; Escape and cancel resolve false. */
@@ -15,8 +19,8 @@ export function confirmAction(message) {
   if (!modal || modal.open) return Promise.resolve(false);
   modal.querySelector('[data-confirm-message]').textContent = message;
   modal.returnValue = '';
-  return new Promise(resolve=>{
-    modal.addEventListener('close',()=>resolve(modal.returnValue==='yes'),{once:true});
+  return new Promise((resolve) => {
+    modal.addEventListener('close', () => resolve(modal.returnValue === 'yes'), { once: true });
     modal.showModal();
   });
 }
