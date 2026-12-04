@@ -26,3 +26,7 @@ export function redoChange(current) {
   next.activity = [...(current.activity || []), {id:newId(),action:'Redo',date:new Date().toISOString()}].slice(-100);
   return next;
 }
+
+export function historyAvailability() {
+  return {undo:undoStack.length>0,redo:redoStack.length>0};
+}
