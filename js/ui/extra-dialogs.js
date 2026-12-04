@@ -10,3 +10,7 @@ export function openBudgetEditor(id) {
 export function openScheduleEditor(id) {
   openEditor('Schedule expense',selectField('Frequency','frequency',[['weekly','Weekly'],['monthly','Monthly']].map(([v,l])=>option(v,l,'monthly')).join(''))+'<p class="text-sm">Repeat from the existing expense date. Generate due expenses from the group page.</p>','schedule',id);
 }
+
+export function openBackupEditor() {
+  openEditor('Import JSON','<label class="block text-sm font-medium">Backup JSON<input type="file" name="backup" accept=".json,application/json" required class="mt-2 block w-full"></label><p class="text-sm">The imported records will replace the current workspace. Export a backup first.</p>','import-backup');
+}
