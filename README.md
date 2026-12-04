@@ -32,6 +32,8 @@ Real Chromium screenshots captured with fictional demo data in Playwright CI.
 
 ![Mobile dashboard](docs/screenshots/dashboard-mobile.png)
 
+![Group management](docs/screenshots/group-desktop.png)
+
 [Live application](https://ahmed8elhaj.github.io/splitmate-v2/) · [CI results](https://github.com/ahmed8elhaj/splitmate-v2/actions) · [Changelog](CHANGELOG.md)
 
 ## Getting started
