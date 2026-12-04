@@ -10,3 +10,4 @@ const panel='rounded-2xl border border-slate-200 bg-white p-5 shadow-sm';
 const primary='rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800';
 const secondary='rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50';
 const danger='rounded-lg px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50';
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
