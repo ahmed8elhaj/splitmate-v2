@@ -21,3 +21,13 @@ export async function saveReceipt(id, file) {
     });
   } finally { db.close(); }
 }
+
+export async function getReceipt(id) {
+  const db = await openReceiptDatabase();
+  try {
+    return await new Promise((resolve,reject)=>{
+      const request = db.transaction('receipts','readonly').objectStore('receipts').get(id);
+      request.onsuccess = ()=>resolve(request.result); request.onerror = ()=>reject(request.error);
+    });
+  } finally { db.close(); }
+}
