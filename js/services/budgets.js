@@ -8,3 +8,11 @@ export function setBudget(state, groupId, amount) {
   if (!value || value === '0') delete group.budgetCents;
   else group.budgetCents = toCents(value);
 }
+
+/** Return spent, remaining and warning status in integer cents. */
+export function budgetSummary(state, groupId) {
+  const group = getGroup(state, groupId);
+  const spent = state.expenses.filter(e => e.groupId === groupId).reduce((sum,e)=>sum+e.cents,0);
+  const budget = group.budgetCents || 0;
+  return { budget, spent, remaining: budget ? budget-spent : 0, ratio: budget ? spent/budget : 0, status: !budget ? 'none' : spent >= budget ? 'exceeded' : spent >= budget*0.8 ? 'warning' : 'ok' };
+}
