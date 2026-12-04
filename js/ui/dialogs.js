@@ -106,3 +106,10 @@ export function openPaymentEditor(groupId, from, to, cents) {
 export function closeEditor() {
   dialog.close();
 }
+
+/** Pick an existing group before adding a new expense from the dashboard. */
+export function openExpenseGroupPicker() {
+  const groups = state.groups.filter(g=>!g.closed && M.getMembers(state,g.id).length);
+  if (!groups.length) throw new Error('Create an active group and add members first.');
+  openEditor('Add expense',selectField('Group','groupId',groups.map(g=>option(g.id,g.name,'')).join('')),'choose-expense-group');
+}

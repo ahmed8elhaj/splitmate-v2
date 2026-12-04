@@ -32,6 +32,7 @@ import {
   openMemberEditor,
   openExpenseEditor,
   openPaymentEditor,
+  openExpenseGroupPicker,
 } from '../ui/dialogs.js';
 import { render } from '../views/render.js';
 
@@ -95,6 +96,10 @@ export async function handleSubmit(event) {
       case 'edit-member':
         M.updateMember(state, editing, data.name);
         break;
+      case 'choose-expense-group':
+        dialog.close();
+        openExpenseEditor(data.groupId);
+        return;
       case 'new-expense':
         M.addExpense(state, editing, data);
         break;
@@ -227,6 +232,9 @@ export async function handleClick(event) {
         return;
       case 'edit-member':
         openMemberEditor('', id);
+        return;
+      case 'choose-expense-group':
+        openExpenseGroupPicker();
         return;
       case 'new-expense':
         openExpenseEditor(id);
