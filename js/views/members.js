@@ -8,7 +8,7 @@ export function renderMembers(g) {
     M.getMembers(state, g.id)
       .map(
         (m) =>
-          `<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 py-3 last:border-0"><span class="font-medium">${escapeHTML(m.name)}</span><div>${g.closed ? '' : button('Edit', 'edit-member', m.id) + button('Delete', 'delete-member', m.id, 'danger')}</div></div>`,
+          `<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700 py-3 last:border-0"><span class="font-medium">${escapeHTML(m.name)}</span><div>${g.closed ? '' : button('Edit', 'edit-member', m.id) + button('Delete', 'delete-member', m.id, 'danger')}</div></div>`,
       )
       .join('') || empty('No members', 'Add your first group member.')
   }</section>`;

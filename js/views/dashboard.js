@@ -25,11 +25,11 @@ export function renderDashboard() {
     ]
       .map(
         ([label, value]) =>
-          `<article class="${panel}"><p class="text-sm text-slate-500">${label}</p><p class="mt-3 text-3xl font-bold">${value}</p></article>`,
+          `<article class="${panel}"><p class="text-sm text-slate-500 dark:text-slate-300">${label}</p><p class="mt-3 text-3xl font-bold">${value}</p></article>`,
       )
       .join(
         '',
-      )}</section><section class="mb-8 ${panel}"><p class="text-sm font-medium text-slate-500">Total spending by currency</p><div class="mt-3 flex flex-wrap gap-4">${
+      )}</section><section class="mb-8 ${panel}"><p class="text-sm font-medium text-slate-500 dark:text-slate-300">Total spending by currency</p><div class="mt-3 flex flex-wrap gap-4">${
       Object.entries(totals)
         .map(
           ([currency, cents]) =>

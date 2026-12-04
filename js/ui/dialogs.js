@@ -66,7 +66,7 @@ export function openExpenseEditor(groupId, id = '') {
         members.map((m) => option(m.id, m.name, e?.paidBy)).join(''),
       ) +
       selectField('Split method', 'splitType', [['equal','Equal'],['percentage','Percentage'],['custom','Custom amount']].map(([value,label])=>option(value,label,e?.splitType||'equal')).join('')) +
-      `<p class="text-xs text-slate-500">For percentage or custom splits, enter values beside selected members (total 100% or the exact amount). Leave blank for equal splits.</p><fieldset><legend class="mb-2 text-sm font-medium">Participants and shares</legend><div class="max-h-32 space-y-2 overflow-auto">${members.map((m) => `<label class="flex items-center gap-2 text-sm"><input type="checkbox" name="participants" value="${escapeHTML(m.id)}" class="h-4 w-4 accent-teal-700" ${!e || e.participants.includes(m.id) ? 'checked' : ''}>${escapeHTML(m.name)}</label><label class="block text-xs text-slate-600">Share for ${escapeHTML(m.name)}<input class="w-full rounded-lg border border-slate-300 px-2 py-1" type="number" min="0" step="0.01" name="share-${escapeHTML(m.id)}" value="${escapeHTML(e?.splitValues?.[m.id] ?? '')}"></label>`).join('')}</div></fieldset>`,
+      `<p class="text-xs text-slate-500 dark:text-slate-300">For percentage or custom splits, enter values beside selected members (total 100% or the exact amount). Leave blank for equal splits.</p><fieldset><legend class="mb-2 text-sm font-medium">Participants and shares</legend><div class="max-h-32 space-y-2 overflow-auto">${members.map((m) => `<label class="flex items-center gap-2 text-sm"><input type="checkbox" name="participants" value="${escapeHTML(m.id)}" class="h-4 w-4 accent-teal-700" ${!e || e.participants.includes(m.id) ? 'checked' : ''}>${escapeHTML(m.name)}</label><label class="block text-xs text-slate-600 dark:text-slate-300">Share for ${escapeHTML(m.name)}<input class="w-full rounded-lg border border-slate-300 dark:border-slate-600 px-2 py-1" type="number" min="0" step="0.01" name="share-${escapeHTML(m.id)}" value="${escapeHTML(e?.splitValues?.[m.id] ?? '')}"></label>`).join('')}</div></fieldset>`,
     id ? 'edit-expense' : 'new-expense',
     id || groupId,
   );
@@ -76,7 +76,7 @@ export function openPaymentEditor(groupId, from, to, cents) {
   setPaymentPair({ from, to });
   openEditor(
     'Record settlement',
-    `<p class="text-sm text-slate-600">${escapeHTML(memberName(from))} pays ${escapeHTML(memberName(to))}. You can settle all or part of the amount.</p>` +
+    `<p class="text-sm text-slate-600 dark:text-slate-300">${escapeHTML(memberName(from))} pays ${escapeHTML(memberName(to))}. You can settle all or part of the amount.</p>` +
       field(
         'Amount',
         'amount',

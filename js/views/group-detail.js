@@ -15,9 +15,9 @@ export function renderGroupDetail(g) {
   ]
     .map(
       ([l, v]) =>
-        `<div class="${panel}"><p class="text-sm text-slate-500">${l}</p><p class="mt-2 text-xl font-bold">${v}</p></div>`,
+        `<div class="${panel}"><p class="text-sm text-slate-500 dark:text-slate-300">${l}</p><p class="mt-2 text-xl font-bold">${v}</p></div>`,
     )
     .join(
       '',
-    )}</div><div class="grid gap-5 lg:grid-cols-[2fr_1fr]">${renderExpenses(g)}${renderMembers(g)}<div class="lg:col-span-2">${renderBalances(g)}</div></div>`;
+    )}</div><div class="grid gap-5 xl:grid-cols-[2fr_1fr]">${renderExpenses(g)}${renderMembers(g)}<div class="xl:col-span-2">${renderBalances(g)}</div></div>`;
 }

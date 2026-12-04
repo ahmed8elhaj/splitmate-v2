@@ -19,9 +19,9 @@ export function selectField(label, name, options) {
 }
 
 export function empty(title, description) {
-  return `<div class="rounded-2xl border border-dashed border-slate-300 p-10 text-center"><p class="font-semibold">${escapeHTML(title)}</p><p class="mt-2 text-sm text-slate-500">${escapeHTML(description)}</p></div>`;
+  return `<div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-600 p-10 text-center"><p class="font-semibold">${escapeHTML(title)}</p><p class="mt-2 text-sm text-slate-500 dark:text-slate-300">${escapeHTML(description)}</p></div>`;
 }
 
 export function heading(title, description, action = '') {
-  return `<div class="mb-6 flex flex-wrap items-center justify-between gap-4"><div><p class="mb-2 text-xs font-bold uppercase tracking-widest text-teal-700">Workspace / SplitMate</p><h1 class="text-3xl font-bold tracking-tight sm:text-4xl">${escapeHTML(title)}</h1><p class="mt-2 text-sm text-slate-500">${escapeHTML(description)}</p></div>${action}</div>`;
+  return `<div class="mb-6 flex flex-wrap items-center justify-between gap-4"><div><p class="mb-2 text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-teal-300">Workspace / SplitMate</p><h1 class="text-3xl font-bold tracking-tight sm:text-4xl">${escapeHTML(title)}</h1><p class="mt-2 text-sm text-slate-500 dark:text-slate-300">${escapeHTML(description)}</p></div>${action}</div>`;
 }
