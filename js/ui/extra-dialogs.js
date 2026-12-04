@@ -14,3 +14,7 @@ export function openScheduleEditor(id) {
 export function openBackupEditor() {
   openEditor('Import JSON','<label class="block text-sm font-medium">Backup JSON<input type="file" name="backup" accept=".json,application/json" required class="mt-2 block w-full"></label><p class="text-sm">The imported records will replace the current workspace. Export a backup first.</p>','import-backup');
 }
+
+export function openReceiptEditor(id) {
+  openEditor('Attach receipt','<label class="block text-sm font-medium">Receipt file<input type="file" name="receipt" accept="image/jpeg,image/png,image/webp,application/pdf" required class="mt-2 block w-full"></label><p class="text-sm">JPEG, PNG, WebP or PDF; maximum 5 MB. Replaces any previous receipt for this expense.</p>','attach-receipt',id);
+}
