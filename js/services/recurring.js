@@ -25,3 +25,7 @@ export function createRecurring(state, expenseId, frequency) {
   (state.recurring ||= []).push(rule);
   return rule;
 }
+
+export function removeRecurring(state, id) {
+  state.recurring = (state.recurring || []).filter(rule=>rule.id!==id);
+}
