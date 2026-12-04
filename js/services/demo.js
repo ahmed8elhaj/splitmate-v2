@@ -16,6 +16,41 @@ export function demoDate(today, daysAgo) {
   return date.toISOString().slice(0, 10);
 }
 
+/** Populate one example group using the same domain functions as the application. */
+export function populateDemoGroup(state, fixture, today) {
+  const group = createGroup(state, {
+    name: fixture.name, description: fixture.description, currency: fixture.currency,
+    date: demoDate(today, fixture.daysAgo),
+  });
+  const members = fixture.names.map(name => addMember(state, group.id, name));
+  setBudget(state, group.id, fixture.budget);
+  const expenses = fixture.expenses.map(([title, amount, category, payer, days], index) => {
+    const participants = members.map(m => m.id);
+    const data = { title, amount, category, paidBy: members[payer].id, participants, date: demoDate(today, days) };
+    if (index === 2 && members.length === 4) {
+      data.splitType = 'percentage';
+      data.splitValues = Object.fromEntries(participants.map((id, i) => [id, ['40', '30', '20', '10'][i]]));
+    }
+    if (index === 3 && members.length === 3) {
+      data.splitType = 'custom';
+      const cents = Math.round(Number(amount) * 100);
+      const share = Math.floor(cents / 3);
+      data.splitValues = Object.fromEntries(participants.map((id, i) => [id, ((share + (i === 0 ? cents % 3 : 0)) / 100).toFixed(2)]));
+    }
+    return addExpense(state, group.id, data);
+  });
+  for (const index of fixture.recurring || []) createRecurring(state, expenses[index].id, 'monthly');
+  if (fixture.payment || fixture.settle) {
+    for (const payment of suggestPayments(state, group.id)) {
+      const amount = fixture.settle ? payment.cents : Math.max(1, Math.floor(payment.cents / 2));
+      recordPayment(state, group.id, payment.from, payment.to, (amount / 100).toFixed(2));
+      if (!fixture.settle) break;
+    }
+  }
+  if (fixture.settle) toggleGroup(state, group.id);
+  return group;
+}
+
 /** Create a fictional example workspace without touching the active data. */
 export function createDemoState() {
   const s = createState();
@@ -43,5 +78,7 @@ export function createDemoState() {
       paidBy: payer.id,
       participants: [a.id, b.id, c.id],
     });
+  for (const fixture of demoGroups) populateDemoGroup(s, fixture, date);
+  s.isDemo = true;
   return s;
 }
