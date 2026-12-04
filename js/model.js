@@ -3,3 +3,4 @@ export function loadState(storage) { const raw = storage.getItem('splitmate-v2')
 export function saveState(storage, state) { storage.setItem('splitmate-v2', JSON.stringify(state)); }
 export function newId() { return globalThis.crypto.randomUUID(); }
 export function toCents(value) { const str = String(value).trim(); if (!/^\d+(\.\d{1,2})?$/.test(str)) throw new Error('Enter a positive amount with at most two decimal places.'); const n = Math.round(Number(str)*100); if (!Number.isSafeInteger(n) || n <= 0 || n > 100000000000) throw new Error('Invalid amount.'); return n; }
+export function formatMoney(cents, currency) { return new Intl.NumberFormat('en', {style:'currency',currency}).format(cents/100); }
