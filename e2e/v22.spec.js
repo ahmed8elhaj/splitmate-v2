@@ -1,0 +1,50 @@
+import { test, expect } from '@playwright/test';
+import { mkdir } from 'node:fs/promises';
+
+test('demo, budget, history, preferences and real dashboard screenshots', async ({page}, info) => {
+  await page.goto('/');
+  await page.getByRole('button',{name:'Load demo',exact:true}).click();
+  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await expect(page.getByText('Weekend Marrakech',{exact:true})).toBeVisible();
+  await mkdir('docs/screenshots',{recursive:true});
+  await page.screenshot({path:'docs/screenshots/dashboard-'+info.project.name+'.png',fullPage:true,animations:'disabled'});
+  await page.getByRole('button',{name:'Open group'}).click();
+  await page.getByRole('button',{name:'Set budget'}).click();
+  await page.getByLabel('Budget',{exact:true}).fill('2000');
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  await expect(page.getByText(/Budget reached or exceeded/)).toBeVisible();
+  await page.getByRole('link',{name:'Settings',exact:true}).click();
+  await expect(page.getByText('budget',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Undo',exact:true}).click();
+  await page.getByRole('button',{name:'Redo',exact:true}).click();
+  await page.getByLabel('Language',{exact:true}).selectOption('ar');
+  await page.getByRole('button',{name:'Save preferences'}).click();
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+  await expect(page.getByRole('link',{name:'الإعدادات',exact:true})).toBeVisible();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang','ar');
+});
+
+test('receipt attachment, member report and validated import', async ({page})=>{
+  await page.goto('/');
+  await page.getByRole('button',{name:'Load demo',exact:true}).click();
+  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByRole('button',{name:'Open group'}).click();
+  await page.getByRole('button',{name:'Attach receipt'}).first().click();
+  await page.getByLabel('Receipt file').setInputFiles({name:'receipt.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4\n')});
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  await expect(page.getByText('Receipt saved.',{exact:true})).toBeVisible();
+  const receipt=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Download receipt'}).first().click();
+  expect((await receipt).suggestedFilename()).toBe('receipt.pdf');
+  const report=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Member report'}).first().click();
+  expect((await report).suggestedFilename()).toBe('splitmate-member-report.csv');
+  await page.getByRole('link',{name:'Settings',exact:true}).click();
+  const backup=await page.evaluate(()=>JSON.stringify({schemaVersion:1,data:JSON.parse(localStorage.getItem('splitmate-v2'))}));
+  await page.getByRole('button',{name:'Import JSON',exact:true}).click();
+  await page.getByLabel('Backup JSON').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(backup)});
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await expect(page.getByText('import-backup',{exact:true})).toBeVisible();
+});
