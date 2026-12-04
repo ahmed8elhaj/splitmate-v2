@@ -16,3 +16,7 @@ export function buildCsv(state) {
   const headers = ['Date', 'Group', 'Title', 'Category', 'Paid by', 'Amount', 'Currency', 'Split method'];
   return [headers, ...expenseRows(state)].map(row => row.map(escapeCsvCell).join(',')).join('\r\n');
 }
+
+export function buildJson(state) {
+  return JSON.stringify({ schemaVersion: 1, exportedAt: new Date().toISOString(), data: state }, null, 2);
+}
