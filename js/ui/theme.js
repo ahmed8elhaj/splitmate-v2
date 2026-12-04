@@ -10,3 +10,11 @@ export function applyTheme(theme) {
     button.textContent = dark ? 'Light mode' : 'Dark mode';
   }
 }
+
+export function initializeTheme() {
+  if (!document.documentElement) return;
+  let saved;
+  try { saved = localStorage.getItem('splitmate-theme'); } catch { /* unavailable storage */ }
+  applyTheme(saved === 'dark' || saved === 'light' ? saved : (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  document.querySelector('#theme-toggle')?.addEventListener('click', toggleTheme);
+}
