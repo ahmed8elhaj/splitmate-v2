@@ -19,6 +19,7 @@ export function renderBalances(g) {
         (p) =>
           `<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700 py-3 text-sm"><span>${escapeHTML(memberName(p.from))} paid ${escapeHTML(memberName(p.to))} · ${M.formatMoney(p.cents, g.currency)} · ${escapeHTML(p.date)}</span>${!g.closed && payments.at(-1).id === p.id ? button('Undo', 'delete-payment', p.id, 'danger') : ''}</div>`,
       )
-      .join('') || '<p class="text-sm text-slate-500 dark:text-slate-300">No recorded settlements.</p>'
+      .join('') ||
+    '<p class="text-sm text-slate-500 dark:text-slate-300">No recorded settlements.</p>'
   }</section>`;
 }

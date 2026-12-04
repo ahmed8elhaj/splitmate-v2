@@ -32,13 +32,15 @@ test('group, advanced expense, settlement and persistence', async ({ page }) => 
 
 test('dashboard export, theme and offline app reload', async ({ page, context }) => {
   await page.goto('/');
-  const initialDark = await page.locator('html').evaluate(el => el.classList.contains('dark'));
+  const initialDark = await page.locator('html').evaluate((el) => el.classList.contains('dark'));
   await page.locator('#theme-toggle').click();
   await expect(page.locator('html')).toHaveClass(initialDark ? /^(?!.*\bdark\b).*$/ : /\bdark\b/);
   for (const type of ['PDF', 'CSV', 'JSON']) {
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Export ' + type }).click();
-    expect((await download).suggestedFilename()).toMatch(new RegExp('\\.' + type.toLowerCase() + '$'));
+    expect((await download).suggestedFilename()).toMatch(
+      new RegExp('\\.' + type.toLowerCase() + '$'),
+    );
   }
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
@@ -46,13 +48,17 @@ test('dashboard export, theme and offline app reload', async ({ page, context })
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Your shared expenses' })).toBeVisible();
   await expect(page.locator('#network-status')).toContainText('Offline');
-  expect(await page.locator('html').evaluate(el => el.classList.contains('dark'))).toBe(!initialDark);
+  expect(await page.locator('html').evaluate((el) => el.classList.contains('dark'))).toBe(
+    !initialDark,
+  );
   await context.setOffline(false);
 });
 
 test('dashboard accessibility and no horizontal overflow', async ({ page }) => {
   await page.goto('/');
-  const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
   expect(result.violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

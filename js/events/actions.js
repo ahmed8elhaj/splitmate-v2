@@ -37,7 +37,9 @@ export function handleSubmit(event) {
     const form = new FormData(editor);
     const data = Object.fromEntries(form);
     data.participants = form.getAll('participants');
-    data.splitValues = Object.fromEntries(data.participants.map(id => [id, form.get('share-' + id)]));
+    data.splitValues = Object.fromEntries(
+      data.participants.map((id) => [id, form.get('share-' + id)]),
+    );
     switch (mode) {
       case 'new-group':
         M.createGroup(state, data);

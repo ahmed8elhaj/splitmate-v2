@@ -1,5 +1,5 @@
 export function summarizeSpending(state) {
-  const groups = new Map(state.groups.map(group => [group.id, group.currency]));
+  const groups = new Map(state.groups.map((group) => [group.id, group.currency]));
   const result = new Map();
   for (const expense of state.expenses) {
     const currency = groups.get(expense.groupId);

@@ -15,7 +15,12 @@ export function calculateBalances(state, id) {
     const payer = byId.get(e.paidBy);
     payer.cents += e.cents;
     payer.paid += e.cents;
-    for (const { id: member, cents: share } of calculateShares(e.cents, e.participants, e.splitType || 'equal', e.splitValues || {})) {
+    for (const { id: member, cents: share } of calculateShares(
+      e.cents,
+      e.participants,
+      e.splitType || 'equal',
+      e.splitValues || {},
+    )) {
       const row = byId.get(member);
       row.cents -= share;
       row.share += share;

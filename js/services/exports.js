@@ -1,9 +1,18 @@
 import { jsPDF } from 'jspdf';
 
 export function expenseRows(state) {
-  const groups = new Map(state.groups.map(group => [group.id, group]));
-  const members = new Map(state.members.map(member => [member.id, member.name]));
-  return state.expenses.map(e => [e.date, groups.get(e.groupId)?.name || '', e.title, e.category, members.get(e.paidBy) || '', (e.cents / 100).toFixed(2), groups.get(e.groupId)?.currency || '', e.splitType || 'equal']);
+  const groups = new Map(state.groups.map((group) => [group.id, group]));
+  const members = new Map(state.members.map((member) => [member.id, member.name]));
+  return state.expenses.map((e) => [
+    e.date,
+    groups.get(e.groupId)?.name || '',
+    e.title,
+    e.category,
+    members.get(e.paidBy) || '',
+    (e.cents / 100).toFixed(2),
+    groups.get(e.groupId)?.currency || '',
+    e.splitType || 'equal',
+  ]);
 }
 
 export function escapeCsvCell(value) {
@@ -13,12 +22,27 @@ export function escapeCsvCell(value) {
 }
 
 export function buildCsv(state) {
-  const headers = ['Date', 'Group', 'Title', 'Category', 'Paid by', 'Amount', 'Currency', 'Split method'];
-  return [headers, ...expenseRows(state)].map(row => row.map(escapeCsvCell).join(',')).join('\r\n');
+  const headers = [
+    'Date',
+    'Group',
+    'Title',
+    'Category',
+    'Paid by',
+    'Amount',
+    'Currency',
+    'Split method',
+  ];
+  return [headers, ...expenseRows(state)]
+    .map((row) => row.map(escapeCsvCell).join(','))
+    .join('\r\n');
 }
 
 export function buildJson(state) {
-  return JSON.stringify({ schemaVersion: 1, exportedAt: new Date().toISOString(), data: state }, null, 2);
+  return JSON.stringify(
+    { schemaVersion: 1, exportedAt: new Date().toISOString(), data: state },
+    null,
+    2,
+  );
 }
 
 export function buildPdf(state) {
@@ -31,7 +55,10 @@ export function buildPdf(state) {
   for (const row of expenseRows(state)) {
     const lines = pdf.splitTextToSize(row.join(' | '), 180);
     for (const line of lines) {
-      if (y > 280) { pdf.addPage(); y = 20; }
+      if (y > 280) {
+        pdf.addPage();
+        y = 20;
+      }
       pdf.text(line, 15, y);
       y += 5;
     }
@@ -55,7 +82,15 @@ export function downloadBlob(blob, filename) {
 export function exportReport(state, type) {
   const date = new Date().toISOString().slice(0, 10);
   if (type === 'pdf') downloadBlob(buildPdf(state), 'splitmate-' + date + '.pdf');
-  else if (type === 'csv') downloadBlob(new Blob(['\uFEFF', buildCsv(state)], { type: 'text/csv;charset=utf-8' }), 'splitmate-' + date + '.csv');
-  else if (type === 'json') downloadBlob(new Blob([buildJson(state)], { type: 'application/json' }), 'splitmate-' + date + '.json');
+  else if (type === 'csv')
+    downloadBlob(
+      new Blob(['\uFEFF', buildCsv(state)], { type: 'text/csv;charset=utf-8' }),
+      'splitmate-' + date + '.csv',
+    );
+  else if (type === 'json')
+    downloadBlob(
+      new Blob([buildJson(state)], { type: 'application/json' }),
+      'splitmate-' + date + '.json',
+    );
   else throw new Error('Unknown export format.');
 }
