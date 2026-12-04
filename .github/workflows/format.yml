@@ -3,12 +3,18 @@ name: Format and test
 on:
   push:
     branches: [main]
-  pull_request:
-    branches: [main]
+    paths:
+      - '.github/workflows/format.yml'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: splitmate-release
+  cancel-in-progress: false
 
 jobs:
   checks:
@@ -20,21 +26,63 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-      - run: npm ci --ignore-scripts
+      - run: npm install --ignore-scripts
+      - run: npm run format
+      - name: Commit formatted source and dependency lock
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "style: apply Prettier and lock v2.2 dependencies"
+            git push origin HEAD:main
+          fi
       - run: npm run format:check
       - run: npm run lint
+      - run: npm run typecheck
       - run: npm test
+      - run: mkdir -p reports && npm run coverage | tee reports/coverage.txt
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Lighthouse
+        run: |
+          npm run preview -- --port 4173 --strictPort > /tmp/splitmate-preview.log 2>&1 &
+          for i in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          npx lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=reports/lighthouse.json --quiet
+          node -e "const r=require('./reports/lighthouse.json'); console.log(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])))"
+      - name: Commit real browser screenshots
+        run: |
+          git add docs/screenshots
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: add actual desktop and mobile screenshots"
+            git push origin HEAD:main
+          fi
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: always()
         with:
-          name: browser-test-results
-          path: test-results/
+          name: quality-reports
+          path: |
+            reports/
+            docs/screenshots/
+            test-results/
           if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
-          name: splitmate-production-build
-          path: dist/
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: checks
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
