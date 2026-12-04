@@ -16,7 +16,7 @@ export function field(label, name, value = '', type = 'text', extra = '') {
 }
 
 export function selectField(label, name, options) {
-  return `<label class="block text-sm font-medium">${escapeHTML(t(label))}<select name="${escapeHTML(name)}" class="${inputClass} mt-1">${options}</select></label>`;
+  return `<label class="block text-sm font-medium">${escapeHTML(t(label))}<select aria-label="${escapeHTML(t(label))}" name="${escapeHTML(name)}" class="${inputClass} mt-1">${options}</select></label>`;
 }
 
 export function empty(title, description) {
