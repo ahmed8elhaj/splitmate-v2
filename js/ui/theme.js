@@ -18,3 +18,10 @@ export function initializeTheme() {
   applyTheme(saved === 'dark' || saved === 'light' ? saved : (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   document.querySelector('#theme-toggle')?.addEventListener('click', toggleTheme);
 }
+
+export function toggleTheme() {
+  const theme = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+  applyTheme(theme);
+  try { localStorage.setItem('splitmate-theme', theme); } catch { /* unavailable storage */ }
+  render();
+}
