@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SplitMate · Shared expenses</title>
-    <meta name="description" content="Track shared expenses, budgets and settlements privately with SplitMate." />
+    <meta
+      name="description"
+      content="Track shared expenses, budgets and settlements privately with SplitMate."
+    />
     <meta name="theme-color" content="#0f172a" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="stylesheet" href="./styles/main.css" />
@@ -18,27 +21,146 @@
       class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:bg-white focus:p-3 focus:text-slate-950"
       >Skip to content</a
     >
-    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950 sm:px-6 lg:fixed lg:inset-y-0 lg:start-0 lg:w-60 lg:border-b-0 lg:border-e lg:px-5 lg:py-7">
-      <div class="flex items-center justify-between gap-3 lg:h-full lg:flex-col lg:items-stretch lg:justify-start">
+    <header
+      class="sticky top-0 z-30 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950 sm:px-6 lg:fixed lg:inset-y-0 lg:start-0 lg:w-60 lg:border-b-0 lg:border-e lg:px-5 lg:py-7"
+    >
+      <div
+        class="flex items-center justify-between gap-3 lg:h-full lg:flex-col lg:items-stretch lg:justify-start"
+      >
         <a href="#dashboard" class="flex items-center gap-3 text-lg font-bold tracking-tight">
           <img src="./icon.svg" alt="" width="40" height="40" class="h-10 w-10 rounded-xl" />
-          <span>SplitMate<span class="block text-[10px] font-medium uppercase tracking-[.14em] text-slate-500 dark:text-slate-400">Personal workspace</span></span>
+          <span
+            >SplitMate<span
+              class="block text-[10px] font-medium uppercase tracking-[.14em] text-slate-500 dark:text-slate-400"
+              >Personal workspace</span
+            ></span
+          >
         </a>
-        <p class="mt-10 hidden text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400 lg:block">Workspace</p>
-        <nav aria-label="Main navigation" id="nav" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 gap-1 border-t border-slate-200 bg-white p-2 pb-[max(.5rem,env(safe-area-inset-bottom))] dark:border-slate-800 dark:bg-slate-950 lg:static lg:mt-2 lg:grid-cols-1 lg:border-0 lg:bg-transparent lg:p-0 lg:dark:bg-transparent">
-          <a href="#dashboard" class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"><svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="Dashboard" class="max-w-full truncate">Dashboard</span></a>
-<a href="#groups" class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"><svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg><span data-i18n="Groups" class="max-w-full truncate">Groups</span></a>
-<a href="#expenses" class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"><svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span data-i18n="Expenses" class="max-w-full truncate">Expenses</span></a>
-<a href="#balances" class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"><svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18m-5-5 5 5-5 5M21 17H3m5-5-5 5 5 5"/></svg><span data-i18n="Balances" class="max-w-full truncate">Balances</span></a>
-<a href="#settings" class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"><svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="8"/></svg><span data-i18n="Settings" class="max-w-full truncate">Settings</span></a>
+        <p
+          class="mt-10 hidden text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400 lg:block"
+        >
+          Workspace
+        </p>
+        <nav
+          aria-label="Main navigation"
+          id="nav"
+          class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 gap-1 border-t border-slate-200 bg-white p-2 pb-[max(.5rem,env(safe-area-inset-bottom))] dark:border-slate-800 dark:bg-slate-950 lg:static lg:mt-2 lg:grid-cols-1 lg:border-0 lg:bg-transparent lg:p-0 lg:dark:bg-transparent"
+        >
+          <a
+            href="#dashboard"
+            class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
+            ><svg
+              aria-hidden="true"
+              class="h-5 w-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" /></svg
+            ><span data-i18n="Dashboard" class="max-w-full truncate">Dashboard</span></a
+          >
+          <a
+            href="#groups"
+            class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
+            ><svg
+              aria-hidden="true"
+              class="h-5 w-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+              />
+              <circle cx="9" cy="7" r="4" /></svg
+            ><span data-i18n="Groups" class="max-w-full truncate">Groups</span></a
+          >
+          <a
+            href="#expenses"
+            class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
+            ><svg
+              aria-hidden="true"
+              class="h-5 w-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="4" y="3" width="16" height="18" rx="2" />
+              <path d="M8 7h8M8 11h8M8 15h5" /></svg
+            ><span data-i18n="Expenses" class="max-w-full truncate">Expenses</span></a
+          >
+          <a
+            href="#balances"
+            class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
+            ><svg
+              aria-hidden="true"
+              class="h-5 w-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 7h18m-5-5 5 5-5 5M21 17H3m5-5-5 5 5 5" /></svg
+            ><span data-i18n="Balances" class="max-w-full truncate">Balances</span></a
+          >
+          <a
+            href="#settings"
+            class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
+            ><svg
+              aria-hidden="true"
+              class="h-5 w-5 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" />
+              <circle cx="12" cy="12" r="8" /></svg
+            ><span data-i18n="Settings" class="max-w-full truncate">Settings</span></a
+          >
         </nav>
         <div class="lg:mt-auto">
-          <div class="mb-4 hidden rounded-2xl bg-slate-100 p-4 dark:bg-slate-900 lg:block"><p class="text-xs font-semibold text-slate-700 dark:text-slate-200">Private by design</p><p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">Your expenses stay on your device.</p></div>
-          <button id="theme-toggle" type="button" aria-pressed="false" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 lg:w-full lg:text-sm">Dark mode</button>
+          <div class="mb-4 hidden rounded-2xl bg-slate-100 p-4 dark:bg-slate-900 lg:block">
+            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+              Private by design
+            </p>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              Your expenses stay on your device.
+            </p>
+          </div>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-pressed="false"
+            class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 lg:w-full lg:text-sm"
+          >
+            Dark mode
+          </button>
         </div>
       </div>
     </header>
-    <main class="mx-auto max-w-[1600px] px-4 py-6 sm:px-8 lg:ms-60 lg:px-10 lg:py-10" id="app" tabindex="-1"></main>
+    <main
+      class="mx-auto max-w-[1600px] px-4 py-6 sm:px-8 lg:ms-60 lg:px-10 lg:py-10"
+      id="app"
+      tabindex="-1"
+    ></main>
     <dialog
       id="dialog"
       aria-labelledby="dialog-title"
@@ -48,7 +170,9 @@
         <h2 id="dialog-title" class="text-xl font-bold tracking-tight"></h2>
         <div id="fields" class="space-y-4"></div>
         <p id="error" role="alert" class="text-sm text-rose-700 dark:text-rose-300"></p>
-        <div class="sticky bottom-0 flex justify-end gap-2 border-t border-slate-200 bg-white pt-4 dark:border-slate-700 dark:bg-slate-900">
+        <div
+          class="sticky bottom-0 flex justify-end gap-2 border-t border-slate-200 bg-white pt-4 dark:border-slate-700 dark:bg-slate-900"
+        >
           <button type="button" id="cancel" class="rounded-lg border px-4 py-2" data-i18n="Cancel">
             Cancel</button
           ><button
@@ -87,7 +211,9 @@
       aria-live="polite"
       class="pointer-events-none fixed bottom-24 end-4 z-50 lg:bottom-4 max-w-[calc(100%-2rem)] space-y-2"
     ></div>
-    <footer class="mx-auto max-w-[1600px] px-4 pb-28 pt-5 text-xs text-slate-500 dark:text-slate-300 sm:px-8 lg:ms-60 lg:px-10 lg:pb-8">
+    <footer
+      class="mx-auto max-w-[1600px] px-4 pb-28 pt-5 text-xs text-slate-500 dark:text-slate-300 sm:px-8 lg:ms-60 lg:px-10 lg:pb-8"
+    >
       SplitMate v2 · Your data stays in this browser.
       <span id="network-status" role="status" class="ml-2"></span>
     </footer>

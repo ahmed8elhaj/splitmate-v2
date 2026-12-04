@@ -6,8 +6,16 @@ import { button, option, empty, escapeHTML } from '../ui/components.js';
 import { memberName } from '../state/selectors.js';
 
 export function expenseCard(e, group) {
-  const symbol = {Food:'food',Transport:'transport',Accommodation:'home',Shopping:'shopping',Entertainment:'spark',Utilities:'bolt'}[e.category] || 'expenses';
-  return `<article class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 border-b border-slate-100 py-4 last:border-0 dark:border-slate-800"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-200">${icon(symbol)}</span><div class="min-w-0"><p class="break-words text-sm font-bold">${escapeHTML(e.title)}</p><p class="mt-1 break-words text-xs leading-relaxed text-slate-500 dark:text-slate-400">${escapeHTML(group.name)} · ${escapeHTML(e.category)} · ${escapeHTML(e.date)}</p><p class="mt-1 break-words text-xs text-slate-500 dark:text-slate-400">Paid by ${escapeHTML(memberName(e.paidBy))} · ${escapeHTML(e.splitType||'equal')} · ${e.participants.length} member(s)</p></div><div class="text-end"><strong class="block text-sm tabular-nums">${M.formatMoney(e.cents,group.currency)}</strong>${group.closed?'':`<details class="mt-2"><summary class="inline-flex cursor-pointer list-none items-center gap-1 rounded-lg border border-slate-200 px-2 py-2 text-xs font-medium dark:border-slate-700">${icon('more','h-4 w-4')} Actions</summary><div class="mt-2 grid max-w-[140px] gap-1 text-start sm:max-w-none">${button('Edit','edit-expense',e.id)}${button('Schedule expense','schedule-expense',e.id)}${button('Attach receipt','attach-receipt',e.id)}${button('Download receipt','download-receipt',e.id)}${button('Remove receipt','remove-receipt',e.id)}${button('Delete','delete-expense',e.id,'danger')}</div></details>`}</div></article>`;
+  const symbol =
+    {
+      Food: 'food',
+      Transport: 'transport',
+      Accommodation: 'home',
+      Shopping: 'shopping',
+      Entertainment: 'spark',
+      Utilities: 'bolt',
+    }[e.category] || 'expenses';
+  return `<article class="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3 border-b border-slate-100 py-4 last:border-0 dark:border-slate-800"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-200">${icon(symbol)}</span><div class="min-w-0"><p class="break-words text-sm font-bold">${escapeHTML(e.title)}</p><p class="mt-1 break-words text-xs leading-relaxed text-slate-500 dark:text-slate-400">${escapeHTML(group.name)} · ${escapeHTML(e.category)} · ${escapeHTML(e.date)}</p><p class="mt-1 break-words text-xs text-slate-500 dark:text-slate-400">Paid by ${escapeHTML(memberName(e.paidBy))} · ${escapeHTML(e.splitType || 'equal')} · ${e.participants.length} member(s)</p></div><div class="text-end"><strong class="block text-sm tabular-nums">${M.formatMoney(e.cents, group.currency)}</strong>${group.closed ? '' : `<details class="mt-2"><summary class="inline-flex cursor-pointer list-none items-center gap-1 rounded-lg border border-slate-200 px-2 py-2 text-xs font-medium dark:border-slate-700">${icon('more', 'h-4 w-4')} Actions</summary><div class="mt-2 grid max-w-[140px] gap-1 text-start sm:max-w-none">${button('Edit', 'edit-expense', e.id)}${button('Schedule expense', 'schedule-expense', e.id)}${button('Attach receipt', 'attach-receipt', e.id)}${button('Download receipt', 'download-receipt', e.id)}${button('Remove receipt', 'remove-receipt', e.id)}${button('Delete', 'delete-expense', e.id, 'danger')}</div></details>`}</div></article>`;
 }
 
 export function renderExpenses(group = null) {

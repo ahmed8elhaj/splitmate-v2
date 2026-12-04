@@ -22,7 +22,11 @@ test('demo, budget, history, preferences and real dashboard screenshots', async 
     .getByRole('button', { name: 'Open group' })
     .click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({ path: 'docs/screenshots/group-' + info.project.name + '.png', fullPage: true, animations: 'disabled' });
+  await page.screenshot({
+    path: 'docs/screenshots/group-' + info.project.name + '.png',
+    fullPage: true,
+    animations: 'disabled',
+  });
   await page.getByRole('button', { name: 'Set budget' }).click();
   await page.getByLabel('Budget', { exact: true }).fill('2000');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
