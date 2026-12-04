@@ -25,7 +25,7 @@ export function render() {
   else if (page === 'settings') markup = renderSettings();
   else markup = renderDashboard();
   const demoBanner = state.isDemo
-    ? `<p class="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900" role="note">${t('Demo workspace — fictional data')}</p>`
+    ? `<p class="mb-5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900" role="note">${t('Demo workspace — fictional data')}</p>`
     : '';
   app.innerHTML =
     demoBanner +
@@ -37,7 +37,11 @@ export function render() {
   if (page === 'dashboard') mountCharts();
   document.querySelectorAll('#nav a').forEach((a) => {
     const active = a.hash === '#' + page;
-    a.classList.toggle('bg-slate-800', active);
+    a.classList.toggle('bg-teal-50', active);
+    a.classList.toggle('text-teal-800', active);
+    a.classList.toggle('dark:bg-teal-950', active);
+    a.classList.toggle('dark:text-teal-200', active);
+    a.classList.toggle('font-semibold', active);
     if (active) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
