@@ -88,8 +88,9 @@ test('receipt attachment, member report and validated import', async ({ page }) 
   await expect(page.getByText('import-backup', { exact: true })).toBeVisible();
 });
 
-
-test('violet dashboard currency selector, expense shortcut and sidebar preference', async ({ page }, info) => {
+test('violet dashboard currency selector, expense shortcut and sidebar preference', async ({
+  page,
+}, info) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveClass(/\bdark\b/);
   await page.getByRole('button', { name: 'Load demo', exact: true }).click();
@@ -112,5 +113,9 @@ test('violet dashboard currency selector, expense shortcut and sidebar preferenc
   await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
   await expect(page.getByText('Changes saved.', { exact: true })).toBeHidden();
   await mkdir('docs/screenshots', { recursive: true });
-  await page.screenshot({ path: 'docs/screenshots/light-' + info.project.name + '.png', fullPage: true, animations: 'disabled' });
+  await page.screenshot({
+    path: 'docs/screenshots/light-' + info.project.name + '.png',
+    fullPage: true,
+    animations: 'disabled',
+  });
 });
