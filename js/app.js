@@ -12,3 +12,4 @@ const secondary='rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm f
 const danger='rounded-lg px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50';
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function button(label,action,id='',kind='secondary',extra=''){return `<button type="button" data-action="${escapeHTML(action)}" data-id="${escapeHTML(id)}" ${extra} class="${kind==='primary'?primary:kind==='danger'?danger:secondary}">${escapeHTML(label)}</button>`;}
+function option(value,label,current){return `<option value="${escapeHTML(value)}" ${value===current?'selected':''}>${escapeHTML(label)}</option>`;}
