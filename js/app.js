@@ -17,3 +17,4 @@ function field(label,name,value='',type='text',extra=''){return `<label class="b
 function selectField(label,name,options){return `<label class="block text-sm font-medium">${escapeHTML(label)}<select name="${escapeHTML(name)}" class="${inputClass} mt-1">${options}</select></label>`;}
 function empty(title,description){return `<div class="rounded-2xl border border-dashed border-slate-300 p-10 text-center"><p class="font-semibold">${escapeHTML(title)}</p><p class="mt-2 text-sm text-slate-500">${escapeHTML(description)}</p></div>`;}
 function memberName(id){return state.members.find(m=>m.id===id)?.name??'Unknown';}
+function groupName(id){return state.groups.find(g=>g.id===id)?.name??'Unknown';}
