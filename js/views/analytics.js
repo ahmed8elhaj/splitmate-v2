@@ -17,3 +17,8 @@ export function renderAnalytics() {
     <div class="min-w-0"><h4 class="font-medium">By category</h4><div class="relative h-56"><canvas data-chart="categories" data-currency="${escapeHTML(currency)}" aria-hidden="true"></canvas></div><ul class="mt-3 space-y-1 text-sm">${categories.map(([name, cents]) => `<li class="flex justify-between gap-2"><span>${escapeHTML(name)}</span><span>${formatMoney(cents,currency)}</span></li>`).join('')}</ul></div>
     <div class="min-w-0"><h4 class="font-medium">Monthly spending</h4><div class="relative h-56"><canvas data-chart="months" data-currency="${escapeHTML(currency)}" aria-hidden="true"></canvas></div><ul class="mt-3 space-y-1 text-sm">${months.map(([name, cents]) => `<li class="flex justify-between gap-2"><span>${escapeHTML(name)}</span><span>${formatMoney(cents,currency)}</span></li>`).join('')}</ul></div></div></article>`).join('') + '</section>';
 }
+
+export function destroyCharts() {
+  for (const chart of instances) chart.destroy();
+  instances.length = 0;
+}
