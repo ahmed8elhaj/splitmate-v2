@@ -14,7 +14,7 @@ test('demo, budget, history, preferences and real dashboard screenshots', async 
     fullPage: true,
     animations: 'disabled',
   });
-  await page.getByRole('button', { name: 'Open group' }).click();
+  await page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Weekend Marrakech', exact: true }) }).getByRole('button', { name: 'Open group' }).click();
   await page.getByRole('button', { name: 'Set budget' }).click();
   await page.getByLabel('Budget', { exact: true }).fill('2000');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
@@ -35,7 +35,7 @@ test('receipt attachment, member report and validated import', async ({ page }) 
   await page.goto('/');
   await page.getByRole('button', { name: 'Load demo', exact: true }).click();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByRole('button', { name: 'Open group' }).click();
+  await page.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Weekend Marrakech', exact: true }) }).getByRole('button', { name: 'Open group' }).click();
   await page.getByRole('button', { name: 'Attach receipt' }).first().click();
   await page.getByLabel('Receipt file').setInputFiles({
     name: 'receipt.pdf',

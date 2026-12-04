@@ -29,6 +29,7 @@ test('monthly recurrence clamps dates and generates each due expense once', () =
   assert.equal(nextOccurrence('2024-01-31', 'monthly', 31), '2024-02-29');
   assert.equal(nextOccurrence('2024-02-29', 'monthly', 31), '2024-03-31');
   const s = createDemoState();
+  s.recurring = [];
   s.expenses[0].date = '2026-01-31';
   const r = createRecurring(s, s.expenses[0].id, 'monthly');
   assert.equal(generateDueExpenses(s, '2026-03-31').generated, 2);
@@ -76,4 +77,19 @@ test('preferences persist and locale translates', () => {
   assert.equal(loadPreferences(storage).defaultCurrency, 'EUR');
   assert.equal(t('Settings'), 'الإعدادات');
   savePreferences(storage, { language: 'en', defaultCurrency: 'MAD', showAnalytics: true });
+});
+
+
+test('rich demo has diverse groups, expenses, schedules and settled history', () => {
+  const s = createDemoState();
+  assert.equal(s.groups.length, 5);
+  assert.equal(s.members.length, 17);
+  assert.equal(s.expenses.length, 25);
+  assert.equal(s.recurring.length, 2);
+  assert.ok(s.payments.length >= 3);
+  assert.ok(s.groups.some(g => g.closed));
+  assert.ok(s.expenses.some(e => e.splitType === 'percentage'));
+  assert.ok(s.expenses.some(e => e.splitType === 'custom'));
+  assert.ok(s.isDemo);
+  assert.equal(parseBackup(JSON.stringify({schemaVersion:1,data:s})).expenses.length,25);
 });
