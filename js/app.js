@@ -19,3 +19,4 @@ function empty(title,description){return `<div class="rounded-2xl border border-
 function memberName(id){return state.members.find(m=>m.id===id)?.name??'Unknown';}
 function groupName(id){return state.groups.find(g=>g.id===id)?.name??'Unknown';}
 function groupTotal(id){return M.getExpenses(state,id).reduce((sum,e)=>sum+e.cents,0);}
+function heading(title,description,action=''){return `<div class="mb-6 flex flex-wrap items-center justify-between gap-4"><div><p class="mb-2 text-xs font-bold uppercase tracking-widest text-teal-700">Workspace / SplitMate</p><h1 class="text-3xl font-bold tracking-tight sm:text-4xl">${escapeHTML(title)}</h1><p class="mt-2 text-sm text-slate-500">${escapeHTML(description)}</p></div>${action}</div>`;}
