@@ -31,3 +31,13 @@ export async function getReceipt(id) {
     });
   } finally { db.close(); }
 }
+
+export async function deleteReceipt(id) {
+  const db = await openReceiptDatabase();
+  try {
+    await new Promise((resolve,reject)=>{
+      const tx = db.transaction('receipts','readwrite');
+      tx.objectStore('receipts').delete(id); tx.oncomplete = resolve; tx.onerror = ()=>reject(tx.error); tx.onabort = ()=>reject(tx.error);
+    });
+  } finally { db.close(); }
+}
