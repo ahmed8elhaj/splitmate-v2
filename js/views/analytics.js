@@ -86,3 +86,6 @@ export function mountCharts() {
     );
   }
 }
+
+/** Change the displayed currency. */
+export function setAnalyticsCurrency(currency) { currencyChoice=currency; }

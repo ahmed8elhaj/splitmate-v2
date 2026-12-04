@@ -1,7 +1,14 @@
+import { setAnalyticsCurrency } from '../views/analytics.js';
 import { gf, ef, setSelected } from '../state/session.js';
 import { render } from '../views/render.js';
 
 export function handleFilter(event) {
+  if (event.target.id === 'analytics-currency' && event.type === 'change') {
+    setAnalyticsCurrency(event.target.value);
+    render();
+    document.getElementById('analytics-currency')?.focus();
+    return;
+  }
   const map = {
     'group-query': [gf, 'query'],
     'group-status': [gf, 'status'],
