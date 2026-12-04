@@ -1,0 +1,12 @@
+import * as M from './model.js';
+const app=document.querySelector('#app'), dialog=document.querySelector('#dialog'), editor=document.querySelector('#editor'), fields=document.querySelector('#fields'), error=document.querySelector('#error');
+let state; let storageError='';
+try { state=M.loadState(localStorage); } catch(e) { state=M.createState();storageError='Saved data could not be loaded. No changes will be written until storage is restored.'; }
+let selected='', mode='', editing='', paymentPair=null;
+let gf={query:'',status:'all',sort:'recent'}, ef={query:'',category:'',payer:'',sort:'recent'};
+const categories=['Food','Transport','Accommodation','Shopping','Entertainment','Utilities','Other'];
+const inputClass='w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100';
+const panel='rounded-2xl border border-slate-200 bg-white p-5 shadow-sm';
+const primary='rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800';
+const secondary='rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-50';
+const danger='rounded-lg px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-50';
