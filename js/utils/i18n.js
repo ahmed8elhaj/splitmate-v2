@@ -29,3 +29,10 @@ export function t(text) {
   const index = preferences.language === 'fr' ? 0 : preferences.language === 'ar' ? 1 : -1;
   return index < 0 ? text : strings[text]?.[index] || text;
 }
+
+export function applyLocale() {
+  if (!document.documentElement) return;
+  document.documentElement.lang = preferences.language;
+  document.documentElement.dir = preferences.language === 'ar' ? 'rtl' : 'ltr';
+  for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = t(node.dataset.i18n);
+}
