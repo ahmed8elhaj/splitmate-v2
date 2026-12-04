@@ -62,7 +62,7 @@ jobs:
             git commit -m "docs: refresh screenshots for redesigned interface"
             git push origin HEAD:main
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: quality-reports
