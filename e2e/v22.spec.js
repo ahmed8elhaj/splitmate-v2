@@ -7,7 +7,7 @@ test('demo, budget, history, preferences and real dashboard screenshots', async 
   await page.goto('/');
   await page.getByRole('button', { name: 'Load demo', exact: true }).click();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await expect(page.getByText('Weekend Marrakech', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Weekend Marrakech', exact: true })).toBeVisible();
   await expect(page.getByText('Changes saved.', { exact: true })).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(
@@ -86,4 +86,31 @@ test('receipt attachment, member report and validated import', async ({ page }) 
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.getByText('import-backup', { exact: true })).toBeVisible();
+});
+
+
+test('violet dashboard currency selector, expense shortcut and sidebar preference', async ({ page }, info) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+  await page.getByRole('button', { name: 'Load demo', exact: true }).click();
+  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByLabel('Analytics currency').selectOption('EUR');
+  await expect(page.locator('canvas[data-chart="months"]')).toHaveAttribute('data-currency', 'EUR');
+  await page.getByRole('button', { name: /Add expense/ }).click();
+  await page.getByLabel('Group', { exact: true }).selectOption({ label: 'Weekend Marrakech' });
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.getByLabel('Title', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+  if (info.project.name === 'desktop') {
+    await page.getByRole('button', { name: 'Collapse sidebar' }).click();
+    await expect(page.locator('html')).toHaveClass(/sidebar-collapsed/);
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Expand sidebar' })).toBeVisible();
+    await page.getByRole('button', { name: 'Expand sidebar' }).click();
+  }
+  await page.locator('#theme-toggle').click();
+  await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
+  await expect(page.getByText('Changes saved.', { exact: true })).toBeHidden();
+  await mkdir('docs/screenshots', { recursive: true });
+  await page.screenshot({ path: 'docs/screenshots/light-' + info.project.name + '.png', fullPage: true, animations: 'disabled' });
 });
