@@ -20,5 +20,5 @@ export function renderGroupDetail(g) {
     )
     .join(
       '',
-    )}</div>${renderBudget(g)}${renderSchedules(g)}<div class="grid gap-5 xl:grid-cols-[2fr_1fr]">${renderExpenses(g)}${renderMembers(g)}<div class="xl:col-span-2">${renderBalances(g)}</div></div>`;
+    )}</div><div class="grid items-start gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"><div class="min-w-0 space-y-5">${renderExpenses(g)}${renderBalances(g)}</div><div class="min-w-0 space-y-5">${renderBudget(g)}${renderMembers(g)}${renderSchedules(g)}</div></div>`;
 }
