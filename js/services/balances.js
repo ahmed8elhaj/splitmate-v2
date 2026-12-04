@@ -1,3 +1,4 @@
+import { calculateShares } from './splitting.js';
 import { getMembers } from './members.js';
 import { getExpenses } from './expenses.js';
 
@@ -14,14 +15,11 @@ export function calculateBalances(state, id) {
     const payer = byId.get(e.paidBy);
     payer.cents += e.cents;
     payer.paid += e.cents;
-    const base = Math.floor(e.cents / e.participants.length);
-    const remainder = e.cents % e.participants.length;
-    e.participants.forEach((member, i) => {
+    for (const { id: member, cents: share } of calculateShares(e.cents, e.participants, e.splitType || 'equal', e.splitValues || {})) {
       const row = byId.get(member);
-      const share = base + (i < remainder ? 1 : 0);
       row.cents -= share;
       row.share += share;
-    });
+    }
   }
   for (const p of state.payments.filter((p) => p.groupId === id)) {
     byId.get(p.from).cents += p.cents;

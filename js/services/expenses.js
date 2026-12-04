@@ -1,3 +1,4 @@
+import { calculateShares } from './splitting.js';
 import { requireActiveGroup } from './groups.js';
 import { getMembers } from './members.js';
 import { newId } from '../utils/id.js';
@@ -20,9 +21,16 @@ export function validateExpense(state, groupId, data) {
     participants.some((id) => !ids.includes(id))
   )
     throw new Error('Enter title, date, payer and at least one valid participant.');
+  const cents = toCents(data.amount);
+  const splitType = data.splitType || 'equal';
+  const splitValues = data.splitValues || {};
+  const shares = calculateShares(cents, participants, splitType, splitValues);
   return {
     title,
-    cents: toCents(data.amount),
+    cents,
+    splitType,
+    splitValues,
+    shares,
     date: data.date,
     category: String(data.category || 'Other'),
     paidBy: data.paidBy,
