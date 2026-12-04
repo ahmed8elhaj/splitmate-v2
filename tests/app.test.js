@@ -12,6 +12,7 @@ test('application entry point and all views load after modular refactor', async 
           innerHTML: '',
           textContent: '',
           addEventListener() {},
+          classList: { toggle() {} },
         });
       }
       return elements.get(selector);
