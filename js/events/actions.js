@@ -1,4 +1,5 @@
 import * as M from '../model.js';
+import { exportReport } from '../services/exports.js';
 import {
   state,
   mode,
@@ -77,6 +78,9 @@ export function handleClick(event) {
   const previous = structuredClone(state);
   try {
     switch (action) {
+      case 'export-report':
+        exportReport(state, id);
+        return;
       case 'open-group':
         setSelected(id);
         resetExpenseFilters();

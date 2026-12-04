@@ -15,7 +15,7 @@ export function renderDashboard() {
     heading(
       'Your shared expenses',
       'Keep every group, payment and balance organized.',
-      button('＋ New group', 'new-group', '', 'primary'),
+      `<div class="flex flex-wrap gap-2">${button('＋ New group', 'new-group', '', 'primary')}${button('Export PDF', 'export-report', 'pdf')}${button('Export CSV', 'export-report', 'csv')}${button('Export JSON', 'export-report', 'json')}</div>`,
     ) +
     `<section class="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">${[
       ['Groups', state.groups.length],

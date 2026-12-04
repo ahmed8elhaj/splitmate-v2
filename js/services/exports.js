@@ -51,3 +51,11 @@ export function downloadBlob(blob, filename) {
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+export function exportReport(state, type) {
+  const date = new Date().toISOString().slice(0, 10);
+  if (type === 'pdf') downloadBlob(buildPdf(state), 'splitmate-' + date + '.pdf');
+  else if (type === 'csv') downloadBlob(new Blob(['\uFEFF', buildCsv(state)], { type: 'text/csv;charset=utf-8' }), 'splitmate-' + date + '.csv');
+  else if (type === 'json') downloadBlob(new Blob([buildJson(state)], { type: 'application/json' }), 'splitmate-' + date + '.json');
+  else throw new Error('Unknown export format.');
+}
