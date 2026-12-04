@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --ignore-scripts
+      - run: npm ci --ignore-scripts
       - run: npm run format
       - run: npm run format
       - name: Commit formatted source and dependency lock
@@ -42,7 +42,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
-      - run: mkdir -p reports && npm run coverage | tee reports/coverage.txt
+      - run: set -o pipefail; mkdir -p reports; npm run coverage | tee reports/coverage.txt
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
@@ -53,7 +53,7 @@ jobs:
             if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then break; fi
             sleep 1
           done
-          npx lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=reports/lighthouse.json --quiet
+          CHROME_PATH=$(command -v google-chrome || command -v chromium || node -e "console.log(require('playwright').chromium.executablePath())") npx lighthouse http://127.0.0.1:4173/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=reports/lighthouse.json --quiet
           node -e "const r=require('./reports/lighthouse.json'); console.log(Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score])))"
       - name: Commit real browser screenshots
         run: |

@@ -20,7 +20,7 @@ Data stays in LocalStorage in the current browser. There is no backend, account 
 - Weekly/monthly schedules: generate outstanding occurrences explicitly from a group page (up to 60 per schedule per run).
 - Restore validated JSON backups, audit log (last 100 changes), session-only undo/redo (up to 20 changes).
 - IndexedDB receipt uploads (one JPEG, PNG, WebP or PDF per expense, maximum 5 MB); receipt files are not included in JSON or undo/redo.
-- Demo data and help, individual CSV reports, toast messages and confirmation dialogs.
+- Demo data and help, individual CSV reports, toast messages and confirmation dialogs. Load demo populates five fictional groups, 17 members, 25 expenses, monthly schedules, active and closed groups, MAD/EUR budgets and partial/full settlements. This explicitly replaces the current financial workspace after confirmation; export your own records first.
 - Settings for interface language (English/French/Arabic, with RTL and partial translations), default currency and chart visibility.
 - Type checking of selected accounting modules, coverage, Lighthouse and Dependabot.
 
