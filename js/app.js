@@ -6,7 +6,13 @@ import { handleFilter, handleNavigation } from './events/navigation.js';
 import { closeEditor } from './ui/dialogs.js';
 import { render } from './views/render.js';
 
+function skipToContent(event) {
+  event.preventDefault();
+  app.focus();
+}
+
 function initialize() {
+  document.querySelector('#skip-link')?.addEventListener('click', skipToContent);
   initializeTheme();
   initializeNetworkStatus();
   app.addEventListener('click', handleClick);
