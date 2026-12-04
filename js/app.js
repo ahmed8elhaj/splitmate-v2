@@ -41,3 +41,4 @@ function handleFilter(event){const map={'group-query':[gf,'query'],'group-status
 function handleNavigation(){if(location.hash!=='#groups')selected='';render();}
 function closeEditor(){dialog.close();}
 function initialize(){app.addEventListener('click',handleClick);app.addEventListener('input',handleFilter);app.addEventListener('change',handleFilter);editor.addEventListener('submit',handleSubmit);document.querySelector('#cancel').addEventListener('click',closeEditor);window.addEventListener('hashchange',handleNavigation);render();}
+initialize();
