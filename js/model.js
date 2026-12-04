@@ -7,3 +7,4 @@ export * from './services/expenses.js';
 export * from './services/balances.js';
 export * from './services/payments.js';
 export * from './utils/filters.js';
+export * from './services/splitting.js';
