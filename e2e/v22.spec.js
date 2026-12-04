@@ -8,6 +8,8 @@ test('demo, budget, history, preferences and real dashboard screenshots', async 
   await page.getByRole('button', { name: 'Load demo', exact: true }).click();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.getByText('Weekend Marrakech', { exact: true })).toBeVisible();
+  await expect(page.getByText('Changes saved.', { exact: true })).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await mkdir('docs/screenshots', { recursive: true });
   await page.screenshot({
     path: 'docs/screenshots/dashboard-' + info.project.name + '.png',
@@ -19,6 +21,8 @@ test('demo, budget, history, preferences and real dashboard screenshots', async 
     .filter({ has: page.getByRole('heading', { name: 'Weekend Marrakech', exact: true }) })
     .getByRole('button', { name: 'Open group' })
     .click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: 'docs/screenshots/group-' + info.project.name + '.png', fullPage: true, animations: 'disabled' });
   await page.getByRole('button', { name: 'Set budget' }).click();
   await page.getByLabel('Budget', { exact: true }).fill('2000');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
