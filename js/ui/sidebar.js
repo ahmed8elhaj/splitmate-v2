@@ -9,3 +9,9 @@ export function applySidebar(collapsed) {
     toggle.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
   }
 }
+
+export function toggleSidebar() {
+  const collapsed = !document.documentElement.classList.contains('sidebar-collapsed');
+  applySidebar(collapsed);
+  try { localStorage.setItem('splitmate-sidebar',String(collapsed)); } catch { /* preference is optional */ }
+}
