@@ -18,9 +18,11 @@
       @apply ms-20;
     }
     .sidebar-collapsed .sidebar-caption,
-    .sidebar-collapsed .sidebar-brand,
     .sidebar-collapsed .nav-label {
       @apply hidden;
+    }
+    .sidebar-collapsed .sidebar-brand {
+      @apply sr-only;
     }
     .sidebar-collapsed #nav a {
       @apply justify-center px-2;
