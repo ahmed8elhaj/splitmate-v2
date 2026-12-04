@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="./styles/main.css" />
   </head>
   <body
-    class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased"
+    class="min-h-screen bg-slate-50 dark:bg-[#0d101a] text-slate-900 dark:text-slate-100 antialiased"
   >
     <a
       id="skip-link"
@@ -22,7 +22,7 @@
       >Skip to content</a
     >
     <header
-      class="sticky top-0 z-30 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950 sm:px-6 lg:fixed lg:inset-y-0 lg:start-0 lg:w-60 lg:border-b-0 lg:border-e lg:px-5 lg:py-7"
+      id="sidebar" class="sticky top-0 z-30 border-b border-slate-200 bg-white px-4 py-3 dark:border-[#292f42] dark:bg-[#111522] sm:px-6 lg:fixed lg:inset-y-0 lg:start-0 lg:w-60 lg:border-b-0 lg:border-e lg:px-5 lg:py-7"
     >
       <div
         class="flex items-center justify-between gap-3 lg:h-full lg:flex-col lg:items-stretch lg:justify-start"
@@ -30,14 +30,14 @@
         <a href="#dashboard" class="flex items-center gap-3 text-lg font-bold tracking-tight">
           <img src="./icon.svg" alt="" width="40" height="40" class="h-10 w-10 rounded-xl" />
           <span
-            >SplitMate<span
-              class="block text-[10px] font-medium uppercase tracking-[.14em] text-slate-500 dark:text-slate-400"
-              >Personal workspace</span
+            ><span class="sidebar-brand">SplitMate</span><span
+              class="sidebar-caption block text-[10px] font-medium uppercase tracking-[.14em] text-slate-500 dark:text-slate-400"
+              >Shared expenses</span
             ></span
           >
         </a>
         <p
-          class="mt-10 hidden text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400 lg:block"
+          class="sidebar-caption mt-8 hidden text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400 lg:block"
         >
           Workspace
         </p>
@@ -48,7 +48,7 @@
         >
           <a
             href="#dashboard"
-            class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
+            aria-label="Dashboard" class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
             ><svg
               aria-hidden="true"
               class="h-5 w-5 shrink-0"
@@ -63,11 +63,11 @@
               <rect x="14" y="3" width="7" height="7" rx="1" />
               <rect x="3" y="14" width="7" height="7" rx="1" />
               <rect x="14" y="14" width="7" height="7" rx="1" /></svg
-            ><span data-i18n="Dashboard" class="max-w-full truncate">Dashboard</span></a
+            ><span data-i18n="Dashboard" class="nav-label max-w-full truncate">Dashboard</span></a
           >
           <a
             href="#groups"
-            class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
+            aria-label="Groups" class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
             ><svg
               aria-hidden="true"
               class="h-5 w-5 shrink-0"
@@ -82,11 +82,11 @@
                 d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
               />
               <circle cx="9" cy="7" r="4" /></svg
-            ><span data-i18n="Groups" class="max-w-full truncate">Groups</span></a
+            ><span data-i18n="Groups" class="nav-label max-w-full truncate">Groups</span></a
           >
           <a
             href="#expenses"
-            class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
+            aria-label="Expenses" class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
             ><svg
               aria-hidden="true"
               class="h-5 w-5 shrink-0"
@@ -99,11 +99,11 @@
             >
               <rect x="4" y="3" width="16" height="18" rx="2" />
               <path d="M8 7h8M8 11h8M8 15h5" /></svg
-            ><span data-i18n="Expenses" class="max-w-full truncate">Expenses</span></a
+            ><span data-i18n="Expenses" class="nav-label max-w-full truncate">Expenses</span></a
           >
           <a
             href="#balances"
-            class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
+            aria-label="Balances" class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
             ><svg
               aria-hidden="true"
               class="h-5 w-5 shrink-0"
@@ -115,11 +115,11 @@
               stroke-linejoin="round"
             >
               <path d="M3 7h18m-5-5 5 5-5 5M21 17H3m5-5-5 5 5 5" /></svg
-            ><span data-i18n="Balances" class="max-w-full truncate">Balances</span></a
+            ><span data-i18n="Balances" class="nav-label max-w-full truncate">Balances</span></a
           >
           <a
             href="#settings"
-            class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
+            aria-label="Settings" class="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 lg:flex-row lg:justify-start lg:gap-3 lg:px-4 lg:py-3 lg:text-sm"
             ><svg
               aria-hidden="true"
               class="h-5 w-5 shrink-0"
@@ -133,19 +133,12 @@
               <circle cx="12" cy="12" r="3" />
               <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2" />
               <circle cx="12" cy="12" r="8" /></svg
-            ><span data-i18n="Settings" class="max-w-full truncate">Settings</span></a
+            ><span data-i18n="Settings" class="nav-label max-w-full truncate">Settings</span></a
           >
         </nav>
         <div class="lg:mt-auto">
-          <div class="mb-4 hidden rounded-2xl bg-slate-100 p-4 dark:bg-slate-900 lg:block">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">
-              Private by design
-            </p>
-            <p class="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-              Your expenses stay on your device.
-            </p>
-          </div>
-          <button
+          <div class="sidebar-caption mb-4 hidden rounded-2xl border border-violet-200 bg-violet-50 p-4 dark:border-violet-500/20 dark:bg-violet-500/10 lg:block"><p class="text-sm font-semibold">Demo workspace</p><p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">Explore SplitMate with sample expenses.</p><a href="#settings" class="mt-3 inline-flex text-xs font-semibold text-violet-700 hover:underline dark:text-violet-300">Manage demo data →</a></div>
+<button
             id="theme-toggle"
             type="button"
             aria-pressed="false"
@@ -153,18 +146,19 @@
           >
             Dark mode
           </button>
+          <button id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="nav" aria-label="Collapse sidebar" class="mt-2 hidden w-full items-center justify-center gap-2 rounded-xl border border-slate-200 p-2.5 text-sm text-slate-600 dark:border-slate-700 dark:text-slate-300 lg:flex"><svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m7-12-4 4 4 4"/></svg><span class="sidebar-caption">Collapse</span></button>
         </div>
       </div>
     </header>
     <main
-      class="mx-auto max-w-[1600px] px-4 py-6 sm:px-8 lg:ms-60 lg:px-10 lg:py-10"
+      class="mx-auto max-w-[1600px] px-4 py-6 sm:px-8 lg:ms-60 lg:px-8 lg:py-8"
       id="app"
       tabindex="-1"
     ></main>
     <dialog
       id="dialog"
       aria-labelledby="dialog-title"
-      class="w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100 p-0 shadow-xl backdrop:bg-slate-950/60"
+      class="w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] overflow-y-auto rounded-2xl bg-white text-slate-900 dark:bg-[#171c2b] dark:text-slate-100 p-0 shadow-xl backdrop:bg-slate-950/60"
     >
       <form id="editor" class="space-y-4 p-5 sm:p-7">
         <h2 id="dialog-title" class="text-xl font-bold tracking-tight"></h2>
@@ -176,7 +170,7 @@
           <button type="button" id="cancel" class="rounded-lg border px-4 py-2" data-i18n="Cancel">
             Cancel</button
           ><button
-            class="rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white"
+            class="rounded-lg bg-violet-700 px-4 py-2 font-semibold text-white"
             data-i18n="Save"
           >
             Save
@@ -214,7 +208,7 @@
     <footer
       class="mx-auto max-w-[1600px] px-4 pb-28 pt-5 text-xs text-slate-500 dark:text-slate-300 sm:px-8 lg:ms-60 lg:px-10 lg:pb-8"
     >
-      SplitMate v2 · Your data stays in this browser.
+      SplitMate v2 · Local workspace
       <span id="network-status" role="status" class="ml-2"></span>
     </footer>
     <script type="module" src="./js/app.js"></script>

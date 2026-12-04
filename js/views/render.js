@@ -37,10 +37,12 @@ export function render() {
   if (page === 'dashboard') mountCharts();
   document.querySelectorAll('#nav a').forEach((a) => {
     const active = a.hash === '#' + page;
-    a.classList.toggle('bg-teal-50', active);
-    a.classList.toggle('text-teal-800', active);
-    a.classList.toggle('dark:bg-teal-950', active);
-    a.classList.toggle('dark:text-teal-200', active);
+    const label = a.querySelector('[data-i18n]');
+    if (label) a.setAttribute('aria-label', label.textContent);
+    a.classList.toggle('bg-violet-50', active);
+    a.classList.toggle('text-violet-800', active);
+    a.classList.toggle('dark:bg-violet-500/20', active);
+    a.classList.toggle('dark:text-violet-200', active);
     a.classList.toggle('font-semibold', active);
     if (active) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');

@@ -24,9 +24,7 @@ export function initializeTheme() {
   applyTheme(
     saved === 'dark' || saved === 'light'
       ? saved
-      : window.matchMedia?.('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light',
+      : 'dark',
   );
   document.querySelector('#theme-toggle')?.addEventListener('click', toggleTheme);
 }
