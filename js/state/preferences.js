@@ -9,3 +9,10 @@ export function loadPreferences(storage) {
   } catch { /* keep defaults */ }
   return preferences;
 }
+
+export function savePreferences(storage, data) {
+  if (!['en','fr','ar'].includes(data.language) || !['MAD','EUR','USD','GBP'].includes(data.defaultCurrency)) throw new Error('Invalid preferences.');
+  const next = {language:data.language,defaultCurrency:data.defaultCurrency,showAnalytics:Boolean(data.showAnalytics)};
+  storage.setItem('splitmate-preferences',JSON.stringify(next));
+  Object.assign(preferences,next);
+}
