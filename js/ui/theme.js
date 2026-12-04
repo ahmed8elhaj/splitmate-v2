@@ -1,3 +1,4 @@
+import { t } from '../utils/i18n.js';
 import { render } from '../views/render.js';
 
 export function applyTheme(theme) {
@@ -7,7 +8,8 @@ export function applyTheme(theme) {
   const button = document.querySelector('#theme-toggle');
   if (button) {
     button.setAttribute('aria-pressed', String(dark));
-    button.textContent = dark ? 'Light mode' : 'Dark mode';
+    button.textContent = t(dark ? 'Light mode' : 'Dark mode');
+    button.dataset.i18n = dark ? 'Light mode' : 'Dark mode';
   }
 }
 

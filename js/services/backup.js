@@ -113,5 +113,6 @@ export function parseBackup(text) {
     payments: s.payments,
     recurring,
     activity,
+    ...(s.isDemo === true ? { isDemo: true } : {}),
   };
 }
