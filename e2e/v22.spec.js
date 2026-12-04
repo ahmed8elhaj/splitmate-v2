@@ -44,6 +44,7 @@ test('receipt attachment, member report and validated import', async ({ page }) 
     .filter({ has: page.getByRole('heading', { name: 'Weekend Marrakech', exact: true }) })
     .getByRole('button', { name: 'Open group' })
     .click();
+  await page.locator('article details summary').first().click();
   await page.getByRole('button', { name: 'Attach receipt' }).first().click();
   await page.getByLabel('Receipt file').setInputFiles({
     name: 'receipt.pdf',
