@@ -11,3 +11,8 @@ export function escapeCsvCell(value) {
   if (/^[\s\u0000-\u001f]*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text)) text = "'" + text;
   return '"' + text.replaceAll('"', '""') + '"';
 }
+
+export function buildCsv(state) {
+  const headers = ['Date', 'Group', 'Title', 'Category', 'Paid by', 'Amount', 'Currency', 'Split method'];
+  return [headers, ...expenseRows(state)].map(row => row.map(escapeCsvCell).join(',')).join('\r\n');
+}
