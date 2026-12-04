@@ -1,1 +1,15 @@
-{"name":"splitmate-v2","version":"2.0.0","private":true,"type":"module","scripts":{"test":"node --test","start":"npx serve ."}}
+{
+  "name": "splitmate-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}

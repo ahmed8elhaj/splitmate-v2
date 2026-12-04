@@ -16,10 +16,27 @@ Open a terminal in this folder, then run `python -m http.server 8000` (or `npm s
 ## Tests
 `npm test` (Node 22 recommended). The test suite checks model behavior and cent rounding. Each named application/model function was added in its own Git commit; setup, documentation, integration and tests have separate commits.
 
+## Code formatting
+
+Run `npm install` to install development dependencies, then `npm run format` to format the code or `npm run format:check` to verify it. VS Code settings enable Prettier on save (install the recommended extension).
+
 ## Structure
-- `index.html`: responsive shell using Tailwind classes.
-- `js/model.js`: data and accounting functions.
-- `js/app.js`: rendering, dialogs and event handlers.
-- `tests/model.test.js`: unit tests.
+
+```text
+index.html
+js/
+  app.js              # application entry point
+  model.js            # public domain API
+  config/             # constants and Tailwind utility tokens
+  storage/            # LocalStorage persistence
+  state/              # session and selectors
+  services/           # groups, members, expenses, balances, payments
+  utils/              # IDs, money, filters, HTML escaping
+  ui/                 # shared components, cards, dialogs, DOM references
+  views/              # page renderers
+  events/             # actions, filters, navigation
+ tests/                # domain unit tests
+```
+
 
 The new implementation and commits were generated with ChatGPT; the original collaborative repository is credited above and remains unchanged.
