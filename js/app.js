@@ -1,3 +1,4 @@
+import { handlePreferences } from './events/preferences.js';
 import { loadPreferences } from './state/preferences.js';
 import { initializeNetworkStatus } from './ui/network.js';
 import { initializeTheme } from './ui/theme.js';
@@ -18,6 +19,7 @@ function initialize() {
   initializeTheme();
   initializeNetworkStatus();
   app.addEventListener('click', handleClick);
+  app.addEventListener('submit', handlePreferences);
   app.addEventListener('input', handleFilter);
   app.addEventListener('change', handleFilter);
   editor.addEventListener('submit', handleSubmit);
