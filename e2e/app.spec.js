@@ -36,17 +36,19 @@ test('dashboard export, theme and offline app reload', async ({ page, context })
   await page.locator('#theme-toggle').click();
   await expect(page.locator('html')).toHaveClass(initialDark ? /^(?!.*\bdark\b).*$/ : /\bdark\b/);
   for (const type of ['PDF', 'CSV', 'JSON']) {
+    await page.getByText('Export report', { exact: true }).click();
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Export ' + type }).click();
     expect((await download).suggestedFilename()).toMatch(
       new RegExp('\\.' + type.toLowerCase() + '$'),
     );
+    await page.getByText('Export report', { exact: true }).click();
   }
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForFunction(() => !!navigator.serviceWorker.controller);
   await context.setOffline(true);
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Your shared expenses' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
   await expect(page.locator('#network-status')).toContainText('Offline');
   expect(await page.locator('html').evaluate((el) => el.classList.contains('dark'))).toBe(
     !initialDark,

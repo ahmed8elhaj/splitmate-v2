@@ -25,7 +25,7 @@ export function render() {
   else if (page === 'settings') markup = renderSettings();
   else markup = renderDashboard();
   const demoBanner = state.isDemo
-    ? `<p class="mb-5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900" role="note">${t('Demo workspace — fictional data')}</p>`
+    ? `<p class="mb-2 w-fit rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[11px] font-medium text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200" role="note">${t('Demo workspace — fictional data')}</p>`
     : '';
   app.innerHTML =
     demoBanner +

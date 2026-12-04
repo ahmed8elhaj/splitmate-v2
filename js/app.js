@@ -21,6 +21,7 @@ function initialize() {
   initializeSidebar();
   initializeNetworkStatus();
   app.addEventListener('click', handleClick);
+  document.querySelector('#sidebar')?.addEventListener('click', handleClick);
   app.addEventListener('submit', handlePreferences);
   app.addEventListener('input', handleFilter);
   app.addEventListener('change', handleFilter);

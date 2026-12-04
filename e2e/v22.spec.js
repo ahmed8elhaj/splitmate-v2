@@ -16,6 +16,9 @@ test('demo, budget, history, preferences and real dashboard screenshots', async 
       .filter({ has: page.getByRole('heading', { name: 'Lisbon City Break', exact: true }) })
       .getByRole('progressbar'),
   ).toHaveAttribute('aria-valuetext', '103% of budget used');
+  if (info.project.name === 'desktop') {
+    expect(await page.locator('#app').evaluate(el=>el.getBoundingClientRect().height)).toBeLessThan(850);
+  }
   await mkdir('docs/screenshots', { recursive: true });
   await page.screenshot({
     path: 'docs/screenshots/dashboard-' + info.project.name + '.png',
