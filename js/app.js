@@ -1,3 +1,4 @@
+import { initializeSidebar } from './ui/sidebar.js';
 import { handlePreferences } from './events/preferences.js';
 import { loadPreferences } from './state/preferences.js';
 import { initializeNetworkStatus } from './ui/network.js';
@@ -17,6 +18,7 @@ function initialize() {
   document.querySelector('#skip-link')?.addEventListener('click', skipToContent);
   loadPreferences(localStorage);
   initializeTheme();
+  initializeSidebar();
   initializeNetworkStatus();
   app.addEventListener('click', handleClick);
   app.addEventListener('submit', handlePreferences);

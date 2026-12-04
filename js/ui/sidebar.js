@@ -15,3 +15,11 @@ export function toggleSidebar() {
   applySidebar(collapsed);
   try { localStorage.setItem('splitmate-sidebar',String(collapsed)); } catch { /* preference is optional */ }
 }
+
+export function initializeSidebar() {
+  if (!document.documentElement) return;
+  let collapsed = false;
+  try { collapsed = localStorage.getItem('splitmate-sidebar') === 'true'; } catch { /* default expanded */ }
+  applySidebar(collapsed);
+  document.querySelector('#sidebar-toggle')?.addEventListener('click',toggleSidebar);
+}
