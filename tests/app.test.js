@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 test('application entry point and all views load after modular refactor', async () => {
+  // Load the PDF dependency before installing lightweight browser stubs.
+  await import('../js/services/exports.js');
   const elements = new Map();
   globalThis.document = {
     querySelector(selector) {
