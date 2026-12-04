@@ -8,3 +8,15 @@ export function toast(message, kind = 'success') {
   region.append(item);
   setTimeout(()=>item.remove(),4500);
 }
+
+/** Resolve an explicit confirmation; Escape and cancel resolve false. */
+export function confirmAction(message) {
+  const modal = document.querySelector('#confirm-dialog');
+  if (!modal || modal.open) return Promise.resolve(false);
+  modal.querySelector('[data-confirm-message]').textContent = message;
+  modal.returnValue = '';
+  return new Promise(resolve=>{
+    modal.addEventListener('close',()=>resolve(modal.returnValue==='yes'),{once:true});
+    modal.showModal();
+  });
+}
