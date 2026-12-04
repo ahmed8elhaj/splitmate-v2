@@ -18,3 +18,4 @@ function selectField(label,name,options){return `<label class="block text-sm fon
 function empty(title,description){return `<div class="rounded-2xl border border-dashed border-slate-300 p-10 text-center"><p class="font-semibold">${escapeHTML(title)}</p><p class="mt-2 text-sm text-slate-500">${escapeHTML(description)}</p></div>`;}
 function memberName(id){return state.members.find(m=>m.id===id)?.name??'Unknown';}
 function groupName(id){return state.groups.find(g=>g.id===id)?.name??'Unknown';}
+function groupTotal(id){return M.getExpenses(state,id).reduce((sum,e)=>sum+e.cents,0);}
