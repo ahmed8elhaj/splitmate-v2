@@ -14,3 +14,4 @@ function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':
 function button(label,action,id='',kind='secondary',extra=''){return `<button type="button" data-action="${escapeHTML(action)}" data-id="${escapeHTML(id)}" ${extra} class="${kind==='primary'?primary:kind==='danger'?danger:secondary}">${escapeHTML(label)}</button>`;}
 function option(value,label,current){return `<option value="${escapeHTML(value)}" ${value===current?'selected':''}>${escapeHTML(label)}</option>`;}
 function field(label,name,value='',type='text',extra=''){return `<label class="block text-sm font-medium">${escapeHTML(label)}<input class="${inputClass} mt-1" name="${escapeHTML(name)}" type="${type}" value="${escapeHTML(value)}" ${extra}></label>`;}
+function selectField(label,name,options){return `<label class="block text-sm font-medium">${escapeHTML(label)}<select name="${escapeHTML(name)}" class="${inputClass} mt-1">${options}</select></label>`;}
