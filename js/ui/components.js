@@ -1,27 +1,28 @@
+import { t } from '../utils/i18n.js';
 import { inputClass, primary, secondary, danger } from '../config/constants.js';
 import { escapeHTML } from '../utils/html.js';
 export { escapeHTML } from '../utils/html.js';
 
 export function button(label, action, id = '', kind = 'secondary', extra = '') {
-  return `<button type="button" data-action="${escapeHTML(action)}" data-id="${escapeHTML(id)}" ${extra} class="${kind === 'primary' ? primary : kind === 'danger' ? danger : secondary}">${escapeHTML(label)}</button>`;
+  return `<button type="button" data-action="${escapeHTML(action)}" data-id="${escapeHTML(id)}" ${extra} class="${kind === 'primary' ? primary : kind === 'danger' ? danger : secondary}">${escapeHTML(t(label))}</button>`;
 }
 
 export function option(value, label, current) {
-  return `<option value="${escapeHTML(value)}" ${value === current ? 'selected' : ''}>${escapeHTML(label)}</option>`;
+  return `<option value="${escapeHTML(value)}" ${value === current ? 'selected' : ''}>${escapeHTML(t(label))}</option>`;
 }
 
 export function field(label, name, value = '', type = 'text', extra = '') {
-  return `<label class="block text-sm font-medium">${escapeHTML(label)}<input class="${inputClass} mt-1" name="${escapeHTML(name)}" type="${type}" value="${escapeHTML(value)}" ${extra}></label>`;
+  return `<label class="block text-sm font-medium">${escapeHTML(t(label))}<input class="${inputClass} mt-1" name="${escapeHTML(name)}" type="${type}" value="${escapeHTML(value)}" ${extra}></label>`;
 }
 
 export function selectField(label, name, options) {
-  return `<label class="block text-sm font-medium">${escapeHTML(label)}<select name="${escapeHTML(name)}" class="${inputClass} mt-1">${options}</select></label>`;
+  return `<label class="block text-sm font-medium">${escapeHTML(t(label))}<select name="${escapeHTML(name)}" class="${inputClass} mt-1">${options}</select></label>`;
 }
 
 export function empty(title, description) {
-  return `<div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-600 p-10 text-center"><p class="font-semibold">${escapeHTML(title)}</p><p class="mt-2 text-sm text-slate-500 dark:text-slate-300">${escapeHTML(description)}</p></div>`;
+  return `<div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-600 p-10 text-center"><p class="font-semibold">${escapeHTML(t(title))}</p><p class="mt-2 text-sm text-slate-500 dark:text-slate-300">${escapeHTML(t(description))}</p></div>`;
 }
 
 export function heading(title, description, action = '') {
-  return `<div class="mb-6 flex flex-wrap items-center justify-between gap-4"><div><p class="mb-2 text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-teal-300">Workspace / SplitMate</p><h1 class="text-3xl font-bold tracking-tight sm:text-4xl">${escapeHTML(title)}</h1><p class="mt-2 text-sm text-slate-500 dark:text-slate-300">${escapeHTML(description)}</p></div>${action}</div>`;
+  return `<div class="mb-6 flex flex-wrap items-center justify-between gap-4"><div><p class="mb-2 text-xs font-bold uppercase tracking-widest text-teal-700 dark:text-teal-300">Workspace / SplitMate</p><h1 class="text-3xl font-bold tracking-tight sm:text-4xl">${escapeHTML(t(title))}</h1><p class="mt-2 text-sm text-slate-500 dark:text-slate-300">${escapeHTML(t(description))}</p></div>${action}</div>`;
 }

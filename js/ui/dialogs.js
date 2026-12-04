@@ -1,3 +1,5 @@
+import { preferences } from '../state/preferences.js';
+import { t } from '../utils/i18n.js';
 import * as M from '../model.js';
 import { state, setEditor, setPaymentPair } from '../state/session.js';
 import { dialog, fields, error } from '../ui/dom.js';
@@ -7,7 +9,7 @@ import { memberName } from '../state/selectors.js';
 
 export function openEditor(title, markup, action, id = '') {
   setEditor(action, id);
-  document.querySelector('#dialog-title').textContent = title;
+  document.querySelector('#dialog-title').textContent = t(title);
   fields.innerHTML = markup;
   error.textContent = '';
   dialog.showModal();
@@ -22,7 +24,7 @@ export function openGroupEditor(id = '') {
       selectField(
         'Currency',
         'currency',
-        ['MAD', 'EUR', 'USD', 'GBP'].map((c) => option(c, c, g.currency || 'MAD')).join(''),
+        ['MAD', 'EUR', 'USD', 'GBP'].map((c) => option(c, c, g.currency || preferences.defaultCurrency)).join(''),
       ) +
       field('Date', 'date', g.date || new Date().toISOString().slice(0, 10), 'date', 'required'),
     id ? 'edit-group' : 'new-group',

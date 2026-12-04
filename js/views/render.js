@@ -1,3 +1,5 @@
+import { renderSettings } from './settings.js';
+import { applyLocale } from '../utils/i18n.js';
 import { destroyCharts, mountCharts } from './analytics.js';
 import { state, selected, storageError } from '../state/session.js';
 import { app } from '../ui/dom.js';
@@ -20,11 +22,13 @@ export function render() {
     markup =
       heading('Balances', 'Review debts independently for each currency and group.') +
       `<div class="grid gap-5 lg:grid-cols-2">${state.groups.map(renderBalances).join('') || empty('No groups', 'Create a group to track balances.')}</div>`;
+  else if (page === 'settings') markup = renderSettings();
   else markup = renderDashboard();
   app.innerHTML =
     (storageError
       ? `<p role="alert" class="mb-4 rounded-lg bg-rose-100 p-4 text-rose-900">${escapeHTML(storageError)}</p>`
       : '') + markup;
+  applyLocale();
   if (page === 'dashboard') mountCharts();
   document.querySelectorAll('#nav a').forEach((a) => {
     const active = a.hash === '#' + page;

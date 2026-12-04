@@ -28,13 +28,13 @@
         >
         <nav
           aria-label="Main navigation"
-          class="grid w-full grid-cols-4 gap-1 text-center text-xs sm:flex sm:w-auto sm:text-sm"
+          class="grid w-full grid-cols-5 gap-1 text-center text-xs sm:flex sm:w-auto sm:text-sm"
           id="nav"
         >
           <a href="#dashboard" class="rounded-lg px-1 py-3 hover:bg-slate-800 sm:px-3">Dashboard</a
           ><a href="#groups" class="rounded-lg px-3 py-2 hover:bg-slate-800">Groups</a
           ><a href="#expenses" class="rounded-lg px-3 py-2 hover:bg-slate-800">Expenses</a
-          ><a href="#balances" class="rounded-lg px-3 py-2 hover:bg-slate-800">Balances</a>
+          ><a href="#balances" class="rounded-lg px-3 py-2 hover:bg-slate-800" data-i18n="Balances">Balances</a><a href="#settings" data-i18n="Settings" class="rounded-lg px-1 py-3 hover:bg-slate-800">Settings</a>
         </nav>
         <button
           id="theme-toggle"
@@ -57,11 +57,15 @@
         <div id="fields" class="space-y-4"></div>
         <p id="error" role="alert" class="text-sm text-rose-700 dark:text-rose-300"></p>
         <div class="flex justify-end gap-2">
-          <button type="button" id="cancel" class="rounded-lg border px-4 py-2">Cancel</button
-          ><button class="rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white">Save</button>
+          <button type="button" id="cancel" class="rounded-lg border px-4 py-2" data-i18n="Cancel">Cancel</button
+          ><button class="rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white" data-i18n="Save">Save</button>
         </div>
       </form>
     </dialog>
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title" class="w-[calc(100%-2rem)] max-w-md rounded-xl bg-white p-6 text-slate-900 shadow-xl backdrop:bg-slate-950/60 dark:bg-slate-900 dark:text-slate-100">
+      <form method="dialog" class="space-y-4"><h2 id="confirm-title" class="text-lg font-bold" data-i18n="Confirm">Confirm</h2><p data-confirm-message></p><div class="flex justify-end gap-3"><button value="no" autofocus class="rounded-lg border px-4 py-2" data-i18n="Cancel">Cancel</button><button value="yes" class="rounded-lg bg-teal-700 px-4 py-2 text-white" data-i18n="Continue">Continue</button></div></form>
+    </dialog>
+    <div id="toast-region" role="status" aria-live="polite" class="pointer-events-none fixed bottom-4 end-4 z-50 max-w-[calc(100%-2rem)] space-y-2"></div>
     <footer class="mx-auto max-w-7xl px-5 py-8 text-sm text-slate-500 dark:text-slate-300">
       SplitMate v2 · Your data stays in this browser.
       <span id="network-status" role="status" class="ml-2"></span>

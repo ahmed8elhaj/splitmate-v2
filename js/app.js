@@ -1,3 +1,4 @@
+import { loadPreferences } from './state/preferences.js';
 import { initializeNetworkStatus } from './ui/network.js';
 import { initializeTheme } from './ui/theme.js';
 import { app, editor } from './ui/dom.js';
@@ -13,6 +14,7 @@ function skipToContent(event) {
 
 function initialize() {
   document.querySelector('#skip-link')?.addEventListener('click', skipToContent);
+  loadPreferences(localStorage);
   initializeTheme();
   initializeNetworkStatus();
   app.addEventListener('click', handleClick);
