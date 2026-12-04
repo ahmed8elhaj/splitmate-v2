@@ -3,27 +3,28 @@ import { summarizeSpending } from '../services/analytics.js';
 import { state } from '../state/session.js';
 import { escapeHTML } from '../utils/html.js';
 import { formatMoney } from '../utils/money.js';
+import { panel } from '../config/constants.js';
+import { empty, option } from '../ui/components.js';
 
 Chart.register(...registerables);
 const instances = [];
-const colors = ['#0d9488', '#334155', '#7c3aed', '#d97706', '#e11d48', '#64748b', '#2563eb'];
+let currencyChoice = '';
+const colors = ['#8b5cf6', '#2dd4bf', '#60a5fa', '#f59e0b', '#f472b6', '#94a3b8', '#a78bfa'];
+
+/** Choose one currency without mixing financial amounts. */
+export function selectedSpending(summaries) {
+  return summaries.find(s=>s.currency===currencyChoice) || summaries[0];
+}
 
 export function renderAnalytics() {
   const summaries = summarizeSpending(state);
-  if (!summaries.length) return '';
-  return `<section class="my-8 space-y-4" aria-label="Spending analytics"><div><h2 class="text-lg font-bold tracking-tight">Spending analytics</h2><p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Compare categories and monthly activity in each currency.</p></div>${summaries
-    .map(
-      (
-        { currency, categories, months },
-        index,
-      ) => `<details class="group rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" ${index === 0 ? 'open' : ''}><summary class="flex cursor-pointer list-none items-center justify-between gap-3 p-4 sm:p-5"><span class="flex items-center gap-3"><span class="rounded-lg bg-teal-50 px-2.5 py-2 text-xs font-bold text-teal-800 dark:bg-teal-950 dark:text-teal-200">${escapeHTML(currency)}</span><span><span class="block text-sm font-semibold">Spending breakdown</span><span class="block text-xs text-slate-500 dark:text-slate-400">${formatMoney(
-        categories.reduce((sum, row) => sum + row[1], 0),
-        currency,
-      )}</span></span></span><span aria-hidden="true" class="text-slate-500 group-open:rotate-180">⌄</span></summary><div class="grid min-w-0 gap-6 border-t border-slate-100 p-4 dark:border-slate-800 lg:grid-cols-[1fr_1.3fr] sm:p-5">
-  <div class="min-w-0"><h3 class="text-sm font-semibold">By category</h3><div class="relative mx-auto mt-3 h-40 max-w-[210px]"><canvas data-chart="categories" data-currency="${escapeHTML(currency)}" aria-hidden="true"></canvas></div><ul class="mt-4 space-y-2 text-xs">${categories.map(([name, cents], i) => `<li class="flex items-center justify-between gap-2"><span class="flex min-w-0 items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:${colors[i % colors.length]}"></span><span class="truncate">${escapeHTML(name)}</span></span><span class="shrink-0 font-medium tabular-nums">${formatMoney(cents, currency)}</span></li>`).join('')}</ul></div>
-  <div class="min-w-0"><h3 class="text-sm font-semibold">Monthly spending</h3><div class="relative mt-4 h-52"><canvas data-chart="months" data-currency="${escapeHTML(currency)}" aria-hidden="true"></canvas></div><ul class="mt-4 grid grid-cols-2 gap-2 text-xs">${months.map(([name, cents]) => `<li class="rounded-lg bg-slate-50 p-2 dark:bg-slate-800"><span class="block text-slate-500 dark:text-slate-300">${escapeHTML(name)}</span><span class="mt-1 block font-medium tabular-nums">${formatMoney(cents, currency)}</span></li>`).join('')}</ul></div></div></details>`,
-    )
-    .join('')}</section>`;
+  const data = selectedSpending(summaries);
+  if (!data) return `<section class="${panel}"><h2 class="text-base font-semibold">Spending over time</h2><div class="mt-4">${empty('No spending yet','Add expenses to see your spending trend.')}</div></section>`;
+  const {currency,months,categories}=data;
+  const total=categories.reduce((sum,row)=>sum+row[1],0);
+  return `<section class="${panel}" aria-label="Spending analytics"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-base font-semibold tracking-tight">Spending over time</h2><p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Monthly expenses · ${escapeHTML(currency)}</p></div><label class="text-xs text-slate-600 dark:text-slate-300">Currency <select id="analytics-currency" aria-label="Analytics currency" class="ms-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium dark:border-[#343b50] dark:bg-[#171c2b]">${summaries.map(s=>option(s.currency,s.currency,currency)).join('')}</select></label></div>
+  <div class="relative mt-5 h-48 sm:h-52"><canvas data-chart="months" data-currency="${escapeHTML(currency)}" aria-hidden="true"></canvas></div>
+  <details class="mt-4 border-t border-slate-200 pt-3 dark:border-[#292f42]"><summary class="cursor-pointer text-xs font-semibold text-slate-600 dark:text-slate-300">Monthly totals and category breakdown</summary><ul class="mt-3 grid grid-cols-2 gap-2 text-xs">${months.map(([month,cents])=>`<li class="rounded-lg bg-slate-100 p-2 dark:bg-[#111522]"><span class="block text-slate-500 dark:text-slate-400">${escapeHTML(month)}</span><strong class="mt-1 block">${formatMoney(cents,currency)}</strong></li>`).join('')}</ul><div class="mt-4 grid items-center gap-4 sm:grid-cols-[130px_minmax(0,1fr)]"><div class="relative mx-auto h-32 w-32"><canvas data-chart="categories" data-currency="${escapeHTML(currency)}" aria-hidden="true"></canvas></div><ul class="space-y-2 text-xs">${categories.map(([name,cents],i)=>`<li class="flex items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:${colors[i%colors.length]}"></span><span class="min-w-0 flex-1 truncate">${escapeHTML(name)}</span><span class="text-slate-500 dark:text-slate-400">${Math.round(cents/total*100)}%</span><strong>${formatMoney(cents,currency)}</strong></li>`).join('')}</ul></div></details></section>`;
 }
 
 export function destroyCharts() {
@@ -42,19 +43,22 @@ export function mountCharts() {
     const color = dark ? '#cbd5e1' : '#475569';
     instances.push(
       new Chart(canvas, {
-        type: isCategory ? 'doughnut' : 'bar',
+        type: isCategory ? 'doughnut' : 'line',
         data: {
           labels: series.map((row) => row[0]),
           datasets: [
             {
               label: data.currency,
-              borderRadius: isCategory ? 0 : 5,
-              borderWidth: 0,
-              maxBarThickness: 48,
+              borderWidth: isCategory ? 0 : 2,
+              borderColor: dark ? '#a78bfa' : '#7c3aed',
+              pointBackgroundColor: dark ? '#a78bfa' : '#7c3aed',
+              pointRadius: 3,
+              tension: 0.32,
+              fill: !isCategory,
               data: series.map((row) => row[1] / 100),
               backgroundColor: isCategory
                 ? series.map((_, i) => colors[i % colors.length])
-                : '#0d9488',
+                : 'rgba(139,92,246,.16)',
             },
           ],
         },
