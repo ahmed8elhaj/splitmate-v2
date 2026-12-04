@@ -10,11 +10,26 @@
 
 @layer components {
   @screen lg {
-    .sidebar-collapsed #sidebar { @apply w-20 px-3; }
-    .sidebar-collapsed #app, .sidebar-collapsed footer { @apply ms-20; }
-    .sidebar-collapsed .sidebar-caption, .sidebar-collapsed .sidebar-brand, .sidebar-collapsed .nav-label { @apply hidden; }
-    .sidebar-collapsed #nav a { @apply justify-center px-2; }
-    .sidebar-collapsed #theme-toggle { @apply px-1 text-[10px]; }
-    .sidebar-collapsed #sidebar-toggle svg { @apply rotate-180; }
+    .sidebar-collapsed #sidebar {
+      @apply w-20 px-3;
+    }
+    .sidebar-collapsed #app,
+    .sidebar-collapsed footer {
+      @apply ms-20;
+    }
+    .sidebar-collapsed .sidebar-caption,
+    .sidebar-collapsed .sidebar-brand,
+    .sidebar-collapsed .nav-label {
+      @apply hidden;
+    }
+    .sidebar-collapsed #nav a {
+      @apply justify-center px-2;
+    }
+    .sidebar-collapsed #theme-toggle {
+      @apply px-1 text-[10px];
+    }
+    .sidebar-collapsed #sidebar-toggle svg {
+      @apply rotate-180;
+    }
   }
 }

@@ -21,11 +21,7 @@ export function initializeTheme() {
   } catch {
     /* unavailable storage */
   }
-  applyTheme(
-    saved === 'dark' || saved === 'light'
-      ? saved
-      : 'dark',
-  );
+  applyTheme(saved === 'dark' || saved === 'light' ? saved : 'dark');
   document.querySelector('#theme-toggle')?.addEventListener('click', toggleTheme);
 }
 

@@ -13,18 +13,19 @@ const colors = ['#8b5cf6', '#2dd4bf', '#60a5fa', '#f59e0b', '#f472b6', '#94a3b8'
 
 /** Choose one currency without mixing financial amounts. */
 export function selectedSpending(summaries) {
-  return summaries.find(s=>s.currency===currencyChoice) || summaries[0];
+  return summaries.find((s) => s.currency === currencyChoice) || summaries[0];
 }
 
 export function renderAnalytics() {
   const summaries = summarizeSpending(state);
   const data = selectedSpending(summaries);
-  if (!data) return `<section class="${panel}"><h2 class="text-base font-semibold">Spending over time</h2><div class="mt-4">${empty('No spending yet','Add expenses to see your spending trend.')}</div></section>`;
-  const {currency,months,categories}=data;
-  const total=categories.reduce((sum,row)=>sum+row[1],0);
-  return `<section class="${panel}" aria-label="Spending analytics"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-base font-semibold tracking-tight">Spending over time</h2><p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Monthly expenses · ${escapeHTML(currency)}</p></div><label class="text-xs text-slate-600 dark:text-slate-300">Currency <select id="analytics-currency" aria-label="Analytics currency" class="ms-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium dark:border-[#343b50] dark:bg-[#171c2b]">${summaries.map(s=>option(s.currency,s.currency,currency)).join('')}</select></label></div>
+  if (!data)
+    return `<section class="${panel}"><h2 class="text-base font-semibold">Spending over time</h2><div class="mt-4">${empty('No spending yet', 'Add expenses to see your spending trend.')}</div></section>`;
+  const { currency, months, categories } = data;
+  const total = categories.reduce((sum, row) => sum + row[1], 0);
+  return `<section class="${panel}" aria-label="Spending analytics"><div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-base font-semibold tracking-tight">Spending over time</h2><p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Monthly expenses · ${escapeHTML(currency)}</p></div><label class="text-xs text-slate-600 dark:text-slate-300">Currency <select id="analytics-currency" aria-label="Analytics currency" class="ms-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium dark:border-[#343b50] dark:bg-[#171c2b]">${summaries.map((s) => option(s.currency, s.currency, currency)).join('')}</select></label></div>
   <div class="relative mt-5 h-48 sm:h-52"><canvas data-chart="months" data-currency="${escapeHTML(currency)}" aria-hidden="true"></canvas></div>
-  <details class="mt-4 border-t border-slate-200 pt-3 dark:border-[#292f42]"><summary class="cursor-pointer text-xs font-semibold text-slate-600 dark:text-slate-300">Monthly totals and category breakdown</summary><ul class="mt-3 grid grid-cols-2 gap-2 text-xs">${months.map(([month,cents])=>`<li class="rounded-lg bg-slate-100 p-2 dark:bg-[#111522]"><span class="block text-slate-500 dark:text-slate-400">${escapeHTML(month)}</span><strong class="mt-1 block">${formatMoney(cents,currency)}</strong></li>`).join('')}</ul><div class="mt-4 grid items-center gap-4 sm:grid-cols-[130px_minmax(0,1fr)]"><div class="relative mx-auto h-32 w-32"><canvas data-chart="categories" data-currency="${escapeHTML(currency)}" aria-hidden="true"></canvas></div><ul class="space-y-2 text-xs">${categories.map(([name,cents],i)=>`<li class="flex items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:${colors[i%colors.length]}"></span><span class="min-w-0 flex-1 truncate">${escapeHTML(name)}</span><span class="text-slate-500 dark:text-slate-400">${Math.round(cents/total*100)}%</span><strong>${formatMoney(cents,currency)}</strong></li>`).join('')}</ul></div></details></section>`;
+  <details class="mt-4 border-t border-slate-200 pt-3 dark:border-[#292f42]"><summary class="cursor-pointer text-xs font-semibold text-slate-600 dark:text-slate-300">Monthly totals and category breakdown</summary><ul class="mt-3 grid grid-cols-2 gap-2 text-xs">${months.map(([month, cents]) => `<li class="rounded-lg bg-slate-100 p-2 dark:bg-[#111522]"><span class="block text-slate-500 dark:text-slate-400">${escapeHTML(month)}</span><strong class="mt-1 block">${formatMoney(cents, currency)}</strong></li>`).join('')}</ul><div class="mt-4 grid items-center gap-4 sm:grid-cols-[130px_minmax(0,1fr)]"><div class="relative mx-auto h-32 w-32"><canvas data-chart="categories" data-currency="${escapeHTML(currency)}" aria-hidden="true"></canvas></div><ul class="space-y-2 text-xs">${categories.map(([name, cents], i) => `<li class="flex items-center gap-2"><span class="h-2 w-2 shrink-0 rounded-full" style="background:${colors[i % colors.length]}"></span><span class="min-w-0 flex-1 truncate">${escapeHTML(name)}</span><span class="text-slate-500 dark:text-slate-400">${Math.round((cents / total) * 100)}%</span><strong>${formatMoney(cents, currency)}</strong></li>`).join('')}</ul></div></details></section>`;
 }
 
 export function destroyCharts() {
@@ -88,4 +89,6 @@ export function mountCharts() {
 }
 
 /** Change the displayed currency. */
-export function setAnalyticsCurrency(currency) { currencyChoice=currency; }
+export function setAnalyticsCurrency(currency) {
+  currencyChoice = currency;
+}
