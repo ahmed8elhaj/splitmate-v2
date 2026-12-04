@@ -18,3 +18,7 @@ export function openBackupEditor() {
 export function openReceiptEditor(id) {
   openEditor('Attach receipt','<label class="block text-sm font-medium">Receipt file<input type="file" name="receipt" accept="image/jpeg,image/png,image/webp,application/pdf" required class="mt-2 block w-full"></label><p class="text-sm">JPEG, PNG, WebP or PDF; maximum 5 MB. Replaces any previous receipt for this expense.</p>','attach-receipt',id);
 }
+
+export function openHelp() {
+  openEditor('Help','<ol class="list-decimal space-y-2 ps-5 text-sm"><li>Create a group and choose its currency.</li><li>Add the members who share expenses.</li><li>Record expenses with equal, percentage or custom shares.</li><li>Use Balances to settle debts. Set a budget and schedule recurring expenses if needed.</li><li>Export your backup in Settings. Your data is stored locally.</li></ol>','help');
+}
