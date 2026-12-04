@@ -14,3 +14,14 @@ export function nextOccurrence(date, frequency, anchorDay = Number(date.slice(8,
   } else throw new Error('Invalid recurrence frequency.');
   return d.toISOString().slice(0,10);
 }
+
+export function createRecurring(state, expenseId, frequency) {
+  const expense = state.expenses.find(e=>e.id===expenseId);
+  if (!expense) throw new Error('Expense not found.');
+  requireActiveGroup(state,expense.groupId);
+  if ((state.recurring || []).some(r=>r.sourceId===expenseId)) throw new Error('A schedule already exists for this expense.');
+  const anchorDay = Number(expense.date.slice(8,10));
+  const rule = {id:newId(),sourceId:expenseId,groupId:expense.groupId,frequency,anchorDay,nextDate:nextOccurrence(expense.date,frequency,anchorDay),template:{title:expense.title,amount:(expense.cents/100).toFixed(2),category:expense.category,paidBy:expense.paidBy,participants:[...expense.participants],splitType:expense.splitType || 'equal',splitValues:{...expense.splitValues}}};
+  (state.recurring ||= []).push(rule);
+  return rule;
+}
