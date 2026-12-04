@@ -1,44 +1,72 @@
 # SplitMate v2
 
-An independent frontend rebuild of the shared [SplitMate](https://github.com/ahmed8elhaj/SplitMate) training project. Built with HTML, Tailwind CSS utilities (CDN), and vanilla JavaScript ES modules. No custom CSS or backend.
+A standalone rebuild of the collaborative [SplitMate training project](https://github.com/ahmed8elhaj/SplitMate). A responsive expense-sharing web application using Vanilla JavaScript ES modules, locally compiled Tailwind CSS and Vite.
 
 ## Features
 
-- Dashboard with group/member/expense counts and totals separated by currency.
-- Group creation, editing, closing/reopening, deletion, search, sorting and status filtering.
-- Member management with duplicate-name and transaction-reference checks.
-- Expense CRUD, selected participants, equal splitting, category/payer/search filters and sorting.
-- Exact integer-cent balances, suggested settlements, partial/full payments, persistent history and last-payment undo.
-- LocalStorage, input validation, responsive layouts, keyboard-accessible native dialogs.
+- Groups, members and expenses: create, edit, delete, close and reopen groups.
+- Equal, percentage and custom amount splitting with integer-cent accounting.
+- Suggested settlements, partial payments, payment history and undo.
+- Spending charts by category and month, separated by currency.
+- Persistent dark mode, responsive layouts and keyboard-friendly native dialogs.
+- Downloadable PDF and CSV reports and JSON data backups.
+- PWA manifest and service worker: use the production build offline after the first successful online visit.
 
-## Run locally
+Data stays in LocalStorage in the current browser. There is no backend, account synchronization or exchange-rate conversion. The JSON export is a backup, not an import feature. PDF uses standard PDF fonts (full non-Latin text support is not guaranteed). Clearing browser data can remove expenses.
 
-Open a terminal in this folder, then run `python -m http.server 8000` (or `npm start`, which downloads `serve` if needed). Visit http://localhost:8000. An internet connection is needed for the Tailwind CDN; use a compiled Tailwind build before deploying for production. Data is stored in this browser only; this is not a multi-user synchronized service. Currency totals are not converted. The original project's saved data is not migrated. Only equal splits are supported. Editing/deleting expenses with settlement history requires undoing those payments first.
+## Getting started
 
-## Tests
+Node.js 22.12+ and npm are required.
 
-`npm test` (Node 22 recommended). The test suite checks model behavior and cent rounding. Each named application/model function was added in its own Git commit; setup, documentation, integration and tests have separate commits.
-
-## Code formatting
-
-Run `npm install` to install development dependencies, then `npm run format` to format the code or `npm run format:check` to verify it. VS Code settings enable Prettier on save (install the recommended extension).
-
-## Structure
-
-```text
-index.html
-js/
-  app.js              # application entry point
-  model.js            # public domain API
-  config/             # constants and Tailwind utility tokens
-  storage/            # LocalStorage persistence
-  state/              # session and selectors
-  services/           # groups, members, expenses, balances, payments
-  utils/              # IDs, money, filters, HTML escaping
-  ui/                 # shared components, cards, dialogs, DOM references
-  views/              # page renderers
-  events/             # actions, filters, navigation
- tests/                # domain unit tests
+```bash
+npm ci
+npm run dev
 ```
 
-The new implementation and commits were generated with ChatGPT; the original collaborative repository is credited above and remains unchanged.
+Open the local URL printed by Vite.
+
+```bash
+npm run build
+npm run preview
+```
+
+Test the production build to use the service worker. Installability varies by browser and requires HTTPS or localhost.
+
+## Quality checks
+
+```bash
+npm run format
+npm run format:check
+npm run lint
+npm test
+npx playwright install chromium
+npm run build
+npm run test:e2e
+```
+
+Prettier formats the project. ESLint detects JavaScript errors; Husky and lint-staged check changed files before a local commit. GitHub Actions runs quality checks in CI.
+
+## Architecture
+
+```text
+js/
+  app.js             # entry point
+  config/            # Tailwind tokens and constants
+  services/          # business rules, splitting, analytics, exports
+  storage/           # LocalStorage
+  state/             # session and selectors
+  utils/             # money, IDs, escaping, filters
+  ui/                # components, dialogs, theme, connection status
+  views/             # page renderers and charts
+  events/            # application event handlers
+styles/              # Tailwind source
+public/              # PWA assets
+tests/               # Node unit tests
+e2e/                 # Playwright browser tests
+```
+
+## Deployment
+
+Build command: `npm run build`. Output directory: `dist`. The Vite base is relative, so static subdirectory hosting works. Vercel: import this repository and select the Vite framework. GitHub Pages: set **Settings > Pages > Build and deployment > Source** to **GitHub Actions**, then run the deployment workflow. Only a successful deployment provides a live URL.
+
+The original team repository is credited above. This independent implementation was developed with ChatGPT assistance; its Git history records incremental changes.
