@@ -5,3 +5,9 @@ export function expenseRows(state) {
   const members = new Map(state.members.map(member => [member.id, member.name]));
   return state.expenses.map(e => [e.date, groups.get(e.groupId)?.name || '', e.title, e.category, members.get(e.paidBy) || '', (e.cents / 100).toFixed(2), groups.get(e.groupId)?.currency || '', e.splitType || 'equal']);
 }
+
+export function escapeCsvCell(value) {
+  let text = String(value ?? '');
+  if (/^[\s\u0000-\u001f]*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text)) text = "'" + text;
+  return '"' + text.replaceAll('"', '""') + '"';
+}
