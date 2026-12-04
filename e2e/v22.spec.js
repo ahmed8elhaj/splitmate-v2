@@ -37,13 +37,11 @@ test('receipt attachment, member report and validated import', async ({ page }) 
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('button', { name: 'Open group' }).click();
   await page.getByRole('button', { name: 'Attach receipt' }).first().click();
-  await page
-    .getByLabel('Receipt file')
-    .setInputFiles({
-      name: 'receipt.pdf',
-      mimeType: 'application/pdf',
-      buffer: Buffer.from('%PDF-1.4\n'),
-    });
+  await page.getByLabel('Receipt file').setInputFiles({
+    name: 'receipt.pdf',
+    mimeType: 'application/pdf',
+    buffer: Buffer.from('%PDF-1.4\n'),
+  });
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText('Receipt saved.', { exact: true })).toBeVisible();
   const receipt = page.waitForEvent('download');
@@ -57,13 +55,11 @@ test('receipt attachment, member report and validated import', async ({ page }) 
     JSON.stringify({ schemaVersion: 1, data: JSON.parse(localStorage.getItem('splitmate-v2')) }),
   );
   await page.getByRole('button', { name: 'Import JSON', exact: true }).click();
-  await page
-    .getByLabel('Backup JSON')
-    .setInputFiles({
-      name: 'backup.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(backup),
-    });
+  await page.getByLabel('Backup JSON').setInputFiles({
+    name: 'backup.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(backup),
+  });
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.getByText('import-backup', { exact: true })).toBeVisible();
