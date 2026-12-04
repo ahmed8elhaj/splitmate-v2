@@ -29,3 +29,24 @@ export function createRecurring(state, expenseId, frequency) {
 export function removeRecurring(state, id) {
   state.recurring = (state.recurring || []).filter(rule=>rule.id!==id);
 }
+
+/** Generate due expenses once, with a per-rule cap and invalid-rule reporting. */
+export function generateDueExpenses(state, today) {
+  const result = { generated:0, skipped:[] };
+  for (const rule of state.recurring || []) {
+    const group = state.groups.find(g=>g.id===rule.groupId);
+    if (!group || group.closed) continue;
+    let count = 0;
+    while (rule.nextDate <= today && count < 60) {
+      try {
+        const data = {...rule.template,date:rule.nextDate};
+        validateExpense(state,rule.groupId,data);
+        const next = nextOccurrence(rule.nextDate,rule.frequency,rule.anchorDay);
+        addExpense(state,rule.groupId,data);
+        rule.nextDate = next;
+        result.generated++; count++;
+      } catch (error) { result.skipped.push(rule.id + ': ' + error.message); break; }
+    }
+  }
+  return result;
+}

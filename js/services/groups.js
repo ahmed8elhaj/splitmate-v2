@@ -50,6 +50,7 @@ export function updateGroup(state, id, data) {
 export function deleteGroup(state, id) {
   getGroup(state, id);
   state.groups = state.groups.filter((g) => g.id !== id);
+  if (state.recurring) state.recurring = state.recurring.filter((r) => r.groupId !== id);
   for (const key of ['members', 'expenses', 'payments'])
     state[key] = state[key].filter((x) => x.groupId !== id);
 }
