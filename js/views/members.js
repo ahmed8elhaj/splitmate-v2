@@ -8,7 +8,7 @@ export function renderMembers(g) {
     M.getMembers(state, g.id)
       .map(
         (m) =>
-          `<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700 py-3 last:border-0"><span class="flex min-w-0 items-center gap-2 text-sm font-semibold"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-teal-50 text-xs font-bold text-teal-800 dark:bg-teal-950 dark:text-teal-200" aria-hidden="true">${escapeHTML(m.name.slice(0, 1).toUpperCase())}</span><span class="break-words">${escapeHTML(m.name)}</span></span><div class="flex flex-wrap gap-1">${g.closed ? '' : button('Member report', 'member-report', m.id) + button('Edit', 'edit-member', m.id) + button('Delete', 'delete-member', m.id, 'danger')}</div></div>`,
+          `<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-[#343b50] py-3 last:border-0"><span class="flex min-w-0 items-center gap-2 text-sm font-semibold"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-violet-50 text-xs font-bold text-violet-800 dark:bg-violet-950 dark:text-violet-200" aria-hidden="true">${escapeHTML(m.name.slice(0, 1).toUpperCase())}</span><span class="break-words">${escapeHTML(m.name)}</span></span><div class="flex flex-wrap gap-1">${g.closed ? '' : button('Member report', 'member-report', m.id) + button('Edit', 'edit-member', m.id) + button('Delete', 'delete-member', m.id, 'danger')}</div></div>`,
       )
       .join('') || empty('No members', 'Add your first group member.')
   }</section>`;
